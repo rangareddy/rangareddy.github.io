@@ -1,0 +1,31 @@
+# Question 67: Twenty jobs append to one table and some fail with CommitFailedException. How do you fix it?
+# Verified on Spark 3.5.9 with Iceberg 1.12.0. Save as a .py file and run with ./run-py.sh
+
+from pyspark.sql import SparkSession
+import threading
+spark = (SparkSession.builder.master("local[4]").config("spark.sql.catalogImplementation","in-memory").config("spark.ui.enabled","false")
+  .config("spark.hadoop.fs.defaultFS","file:///").config("spark.sql.warehouse.dir","file:///tmp/wh")
+  .config("spark.sql.extensions","org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+  .config("spark.sql.catalog.demo","org.apache.iceberg.spark.SparkCatalog")
+  .config("spark.sql.catalog.demo.type","hadoop").config("spark.sql.catalog.demo.warehouse","file:///tmp/iw").getOrCreate())
+spark.sparkContext.setLogLevel("ERROR")
+spark.sql("CREATE NAMESPACE IF NOT EXISTS demo.ct")
+def trial(retries):
+    name = f"t{retries}"
+    spark.sql(f"DROP TABLE IF EXISTS demo.ct.{name} PURGE")
+    spark.sql(f"CREATE TABLE demo.ct.{name} (id BIGINT) USING iceberg TBLPROPERTIES ('commit.retry.num-retries'='{retries}','commit.retry.min-wait-ms'='50','commit.retry.max-wait-ms'='500')")
+    out = []
+    def job(i):
+        s = spark.newSession()
+        try:
+            s.sql(f"INSERT INTO demo.ct.{name} SELECT {i} + id FROM range(1) WHERE reflect('java.lang.Thread','sleep',cast(1500 as long)) IS NULL OR true")
+            out.append("ok")
+        except Exception as e:
+            import traceback
+            ex = [l for l in traceback.format_exc().splitlines() if "Exception:" in l]
+            out.append("FAILED " + (ex[-1].split("Exception")[0].split(".")[-1] + "Exception" if ex else "?"))
+    ths = [threading.Thread(target=job, args=(i,)) for i in range(8)]
+    [t.start() for t in ths]; [t.join() for t in ths]
+    spark.sql(f"REFRESH TABLE demo.ct.{name}")
+    print(f"retries={retries}: committed {out.count('ok')} of 8; failures: {sorted(set(o for o in out if o!='ok'))}; rows={spark.table('demo.ct.'+name).count()}", flush=True)
+trial(0); trial(4)

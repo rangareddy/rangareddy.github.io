@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><title>Apache XTable quickstart: Hudi to Iceberg and Delta in 15 minutes</title><meta name="description" content="A lab you can run in Docker with one small jar from Maven Central: write a Hudi table, convert it, read it three ways,…">
+  <meta name="author" content="Ranga Reddy">
+  <link rel="canonical" href="https://rangareddy.github.io/ApacheXTableFirstSync/">
+  <meta name="google-site-verification" content="p3-xmuuDZGnVmE6SSwGmQ2JXJDhDsZPAh79ydnDlQA4">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:site_name" content="Ranga Reddy">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Apache XTable quickstart: Hudi to Iceberg and Delta in 15 minutes">
+  <meta property="og:description" content="A lab you can run in Docker with one small jar from Maven Central: write a Hudi table, convert it, read it three ways,…">
+  <meta property="og:url" content="https://rangareddy.github.io/ApacheXTableFirstSync/">
+  <meta property="og:image" content="https://rangareddy.github.io/assets/images/covers/ApacheXTableFirstSync.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@avula_ranga">
+  <meta name="twitter:title" content="Apache XTable quickstart: Hudi to Iceberg and Delta in 15 minutes">
+  <meta name="twitter:description" content="A lab you can run in Docker with one small jar from Maven Central: write a Hudi table, convert it, read it three ways,…">
+  <meta name="twitter:image" content="https://rangareddy.github.io/assets/images/covers/ApacheXTableFirstSync.png">
+  <meta property="article:published_time" content="2026-12-04T16:20:00+05:30">
+
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="16x16" href="/assets/images/icons/icon-16.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icons/icon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/icons/icon-48.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/icon-180.png?v=2">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="shortcut icon" href="/favicon.ico?v=2" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+  <link rel="stylesheet" href="/css/main.css?v=1796482940">
+
+  <link rel="alternate" type="application/atom+xml" title="Ranga Reddy"
+    href="https://rangareddy.github.io/feed.xml">
+
+  <script>
+    /* Apply the saved colour scheme before first paint so the page never flashes. */
+    (function () {
+      // Marks that JS is available. Rules that depend on site.js (relocating the
+      // kramdown table of contents, for one) are scoped to .js so a no-script
+      // visitor still gets the inline version.
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Apache XTable quickstart: Hudi to Iceberg and Delta in 15 minutes",
+    "description": "A lab you can run in Docker with one small jar from Maven Central: write a Hudi table, convert it, read it three ways, then append and watch the second sync run incrementally.",
+    "url": "https://rangareddy.github.io/ApacheXTableFirstSync/",
+    "datePublished": "2026-12-04T16:20:00+05:30",
+    "dateModified": "2026-12-04T20:43:10+05:30",
+    "inLanguage": "en",
+    "image": "https://rangareddy.github.io/assets/images/covers/ApacheXTableFirstSync.png",
+    "keywords": "XTable, Hudi, Iceberg, Delta, Spark, Quickstart",
+    "articleSection": "Lakehouse",
+    "author": { "@type": "Person", "name": "Ranga Reddy" },
+    "publisher": { "@type": "Person", "name": "Ranga Reddy" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rangareddy.github.io/ApacheXTableFirstSync/" }
+  }
+  </script><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Ranga Reddy", "item": "https://rangareddy.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Lakehouse", "item": "https://rangareddy.github.io/category/#lakehouse" },
+      { "@type": "ListItem", "position": 3, "name": "Apache XTable quickstart: Hudi to Iceberg and Delta in 15 minutes", "item": "https://rangareddy.github.io/ApacheXTableFirstSync/" }
+    ]
+  }
+  </script>
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="shell site-header__inner">
+    <a href="/" class="brand">
+      <span class="brand__mark" aria-hidden="true">RR</span>
+      <span class="brand__text">
+        <span class="brand__name">Ranga Reddy</span>
+        <span class="brand__role">Senior Data Engineer/Architect</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <ul class="site-nav__list">
+        <li>
+          <a class="site-nav__link" href="/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/guides/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg><span>Guides</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/archive/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M9.5 12h5"/></svg><span>Archive</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/category/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg><span>Categories</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/links/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5L12 6.5"/><path d="M14 10.5a3.5 3.5 0 0 0-5 0L5.5 14a3.5 3.5 0 0 0 5 5L12 17.5"/></svg><span>Links</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/about/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7 3.1c0 5-7 9.4-7 9.4Z"/></svg><span>About Me</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="icon-btn" href="/search/" title="Search posts" aria-label="Search posts">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme"
+              title="Switch between light and dark">
+        <span class="icon-btn__sun"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg></span>
+        <span class="icon-btn__moon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+      </button>
+      <button class="icon-btn icon-btn--menu" id="navToggle" type="button" aria-controls="siteNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="icon-btn__open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="icon-btn__close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      </button>
+    </div>
+  </div>
+  <div class="read-progress" id="readProgress" aria-hidden="true"><span></span></div>
+</header>
+
+
+  <main id="main">
+    <div class="shell layout layout--with-rail">
+  <article class="layout__main">
+    <header class="post-head">
+      <a class="crumb" href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All posts</a>
+      <img class="post-head__cover" src="/assets/images/covers/ApacheXTableFirstSync.png"
+           alt="" width="1200" height="525" decoding="async" />
+      <h1 class="post-head__title">Apache XTable quickstart: Hudi to Iceberg and Delta in 15 minutes</h1>
+      <p class="post-head__lede">A lab you can run in Docker with one small jar from Maven Central: write a Hudi table, convert it, read it three ways, then append and watch the second sync run incrementally.</p>
+      <div class="meta">
+  <span class="meta__item">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/></svg>
+    <time datetime="2026-12-04T16:20:00+05:30">Dec 4, 2026</time>
+  </span><span class="meta__item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>6 min read</span>
+  <span class="meta__item meta__views" data-views-for="/ApacheXTableFirstSync/" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><span class="meta__views-n"></span>
+  </span>
+  <a class="chip chip--cat" href="/category/#lakehouse">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.4l1.8 2.3h7.8a2 2 0 0 1 2 2v8.2a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg>Lakehouse
+  </a>
+</div>
+
+      
+<ul class="tag-list">
+  <li><a class="chip" href="/tag/#xtable">#XTable</a></li>
+  <li><a class="chip" href="/tag/#hudi">#Hudi</a></li>
+  <li><a class="chip" href="/tag/#iceberg">#Iceberg</a></li>
+  <li><a class="chip" href="/tag/#delta">#Delta</a></li>
+  <li><a class="chip" href="/tag/#spark">#Spark</a></li>
+  <li><a class="chip" href="/tag/#quickstart">#Quickstart</a></li>
+</ul>
+
+    </header>
+
+    <div class="prose" id="postBody" itemscope itemtype="https://schema.org/BlogPosting">
+      <ul id="markdown-toc">
+  <li><a href="#what-you-need" id="markdown-toc-what-you-need">What you need</a></li>
+  <li><a href="#1-write-a-hudi-table" id="markdown-toc-1-write-a-hudi-table">1. Write a Hudi table</a></li>
+  <li><a href="#2-run-the-sync" id="markdown-toc-2-run-the-sync">2. Run the sync</a></li>
+  <li><a href="#3-look-at-what-was-written" id="markdown-toc-3-look-at-what-was-written">3. Look at what was written</a></li>
+  <li><a href="#4-read-it-as-iceberg-and-as-delta" id="markdown-toc-4-read-it-as-iceberg-and-as-delta">4. Read it as Iceberg and as Delta</a></li>
+  <li><a href="#5-append-and-sync-again" id="markdown-toc-5-append-and-sync-again">5. Append and sync again</a></li>
+  <li><a href="#what-to-check-next" id="markdown-toc-what-to-check-next">What to check next</a></li>
+  <li><a href="#checked-against-the-source" id="markdown-toc-checked-against-the-source">Checked against the source</a></li>
+  <li><a href="#key-takeaways" id="markdown-toc-key-takeaways">Key takeaways</a></li>
+  <li><a href="#references" id="markdown-toc-references">References</a></li>
+  <li><a href="#trademarks" id="markdown-toc-trademarks">Trademarks</a></li>
+</ul>
+
+<blockquote>
+  <p><strong>TL;DR</strong></p>
+
+  <p>You need Docker and about 15 minutes. The Spark runtime jar is small and comes from Maven Central, so nothing has to be built.</p>
+
+  <ul>
+    <li>Write a Hudi table, run <code class="language-plaintext highlighter-rouge">XTableSparkSync</code> with Iceberg and Delta as targets, and the same directory reads as all three.</li>
+    <li>The first sync takes a snapshot pass and says so. The second takes an incremental pass and says nothing.</li>
+    <li>The sync adds <code class="language-plaintext highlighter-rouge">metadata/</code> and <code class="language-plaintext highlighter-rouge">_delta_log/</code> beside the Hudi <code class="language-plaintext highlighter-rouge">.hoodie/</code>. The Parquet files are untouched.</li>
+    <li>A success line means metadata was written. Compare counts to know it describes the same table.</li>
+  </ul>
+</blockquote>
+
+<p>This is the shortest path to a working conversion. It uses the Spark runtime jar
+because it is published, small, and runs inside a Spark you already know. The
+<code class="language-plaintext highlighter-rouge">RunSync</code> CLI does the same job, but it has to be built from source, and the
+<a href="/ApacheXTableCheatSheet/">cheat sheet</a>
+covers that. The commands below were run end to end in a clean container, on XTable
+<code class="language-plaintext highlighter-rouge">0.5.0-incubating</code>, Spark 3.5.9 and Hudi 1.2.1.</p>
+
+<p><img src="/assets/images/xtable-first-sync/lab_flow.png" alt="The five steps of the lab: write a Hudi table, sync it, look at the new metadata, read it as Iceberg and Delta, then append and sync again" loading="lazy" /></p>
+
+<h2 id="what-you-need">What you need</h2>
+
+<p>Docker, and an internet connection for Maven Central. Start a Spark container
+with a folder mounted for the lab files:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">mkdir </span>lab <span class="o">&amp;&amp;</span> <span class="nb">cd </span>lab
+docker run <span class="nt">-it</span> <span class="nt">--rm</span> <span class="nt">-u</span> root <span class="nt">-v</span> <span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>:/lab <span class="nt">-w</span> /lab apache/spark:3.5.9-python3 bash
+</code></pre></div></div>
+
+<p>Everything below runs inside that container. Download the runtime jar once:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">HOME</span><span class="o">=</span>/tmp
+curl <span class="nt">-sLO</span> https://repo1.maven.org/maven2/org/apache/xtable/xtable-spark-runtime_2.12/0.5.0-incubating/xtable-spark-runtime_2.12-0.5.0-incubating.jar
+</code></pre></div></div>
+
+<p>The file is 4,573,834 bytes. It holds only XTable. The Hudi, Iceberg and Delta
+libraries come from <code class="language-plaintext highlighter-rouge">--packages</code> in each command, which is what keeps it small.</p>
+
+<h2 id="1-write-a-hudi-table">1. Write a Hudi table</h2>
+
+<p>Save as <code class="language-plaintext highlighter-rouge">write_trips.py</code>. It writes <code class="language-plaintext highlighter-rouge">n</code> trips, partitioned by city:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">from</span> <span class="nn">pyspark.sql</span> <span class="kn">import</span> <span class="n">SparkSession</span>
+<span class="n">spark</span> <span class="o">=</span> <span class="n">SparkSession</span><span class="p">.</span><span class="n">builder</span><span class="p">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+<span class="n">mode</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">sys</span><span class="p">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="p">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+
+<span class="n">trips</span> <span class="o">=</span> <span class="n">spark</span><span class="p">.</span><span class="n">createDataFrame</span><span class="p">(</span>
+    <span class="p">[(</span><span class="s">"trip-%d"</span> <span class="o">%</span> <span class="p">(</span><span class="mi">1001</span> <span class="o">+</span> <span class="n">i</span><span class="p">),</span> <span class="s">"rider-%d"</span> <span class="o">%</span> <span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">7.25</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+      <span class="mi">1758000000</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">60</span><span class="p">,</span> <span class="p">[</span><span class="s">"sf"</span><span class="p">,</span> <span class="s">"nyc"</span><span class="p">][</span><span class="n">i</span> <span class="o">%</span> <span class="mi">2</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)],</span>
+    <span class="p">[</span><span class="s">"trip_id"</span><span class="p">,</span> <span class="s">"rider_id"</span><span class="p">,</span> <span class="s">"fare_amount"</span><span class="p">,</span> <span class="s">"updated_at"</span><span class="p">,</span> <span class="s">"city_id"</span><span class="p">])</span>
+
+<span class="p">(</span><span class="n">trips</span><span class="p">.</span><span class="n">write</span><span class="p">.</span><span class="nb">format</span><span class="p">(</span><span class="s">"hudi"</span><span class="p">)</span>
+    <span class="p">.</span><span class="n">option</span><span class="p">(</span><span class="s">"hoodie.table.name"</span><span class="p">,</span> <span class="s">"trips"</span><span class="p">)</span>
+    <span class="p">.</span><span class="n">option</span><span class="p">(</span><span class="s">"hoodie.datasource.write.recordkey.field"</span><span class="p">,</span> <span class="s">"trip_id"</span><span class="p">)</span>
+    <span class="p">.</span><span class="n">option</span><span class="p">(</span><span class="s">"hoodie.datasource.write.precombine.field"</span><span class="p">,</span> <span class="s">"updated_at"</span><span class="p">)</span>
+    <span class="p">.</span><span class="n">option</span><span class="p">(</span><span class="s">"hoodie.datasource.write.partitionpath.field"</span><span class="p">,</span> <span class="s">"city_id"</span><span class="p">)</span>
+    <span class="p">.</span><span class="n">option</span><span class="p">(</span><span class="s">"hoodie.datasource.write.hive_style_partitioning"</span><span class="p">,</span> <span class="s">"true"</span><span class="p">)</span>
+    <span class="p">.</span><span class="n">mode</span><span class="p">(</span><span class="n">mode</span><span class="p">).</span><span class="n">save</span><span class="p">(</span><span class="s">"file:///lab/trips"</span><span class="p">))</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/opt/spark/bin/spark-submit <span class="nt">--master</span> <span class="s1">'local[2]'</span> <span class="se">\</span>
+  <span class="nt">--packages</span> org.apache.hudi:hudi-spark3.5-bundle_2.12:1.2.1 <span class="se">\</span>
+  <span class="nt">--conf</span> spark.serializer<span class="o">=</span>org.apache.spark.serializer.KryoSerializer <span class="se">\</span>
+  <span class="nt">--conf</span> spark.sql.extensions<span class="o">=</span>org.apache.spark.sql.hudi.HoodieSparkSessionExtension <span class="se">\</span>
+  <span class="nt">--conf</span> spark.sql.catalog.spark_catalog<span class="o">=</span>org.apache.spark.sql.hudi.catalog.HoodieCatalog <span class="se">\</span>
+  write_trips.py overwrite 6
+</code></pre></div></div>
+
+<p>The table now has a <code class="language-plaintext highlighter-rouge">.hoodie/</code> directory and two partition folders, <code class="language-plaintext highlighter-rouge">city_id=nyc</code> and <code class="language-plaintext highlighter-rouge">city_id=sf</code>.</p>
+
+<h2 id="2-run-the-sync">2. Run the sync</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/opt/spark/bin/spark-submit <span class="nt">--master</span> <span class="s1">'local[2]'</span> <span class="se">\</span>
+  <span class="nt">--packages</span> org.apache.hudi:hudi-spark3.5-bundle_2.12:1.2.1,org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.9.2,io.delta:delta-spark_2.12:3.3.2,io.delta:delta-kernel-api:4.0.0,io.delta:delta-kernel-defaults:4.0.0 <span class="se">\</span>
+  <span class="nt">--conf</span> spark.serializer<span class="o">=</span>org.apache.spark.serializer.KryoSerializer <span class="se">\</span>
+  <span class="nt">--class</span> org.apache.xtable.spark.XTableSparkSync <span class="se">\</span>
+  xtable-spark-runtime_2.12-0.5.0-incubating.jar <span class="se">\</span>
+  <span class="nt">--basepath</span> file:///lab/trips <span class="se">\</span>
+  <span class="nt">--sourceformat</span> HUDI <span class="se">\</span>
+  <span class="nt">--targets</span> ICEBERG,DELTA <span class="se">\</span>
+  <span class="nt">--partitionspec</span> city_id:VALUE
+</code></pre></div></div>
+
+<p>The output is noisy. Two lines matter:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>INFO ConversionController: No previous InternalTable sync for target. Falling back to snapshot sync.
+INFO ConversionController: Sync is successful for the following formats ICEBERG,DELTA
+</code></pre></div></div>
+
+<p>The first line appears once per target and is not a problem. A first run has no
+record of an earlier sync, so the controller takes a snapshot pass. You will also
+see Delta Kernel <code class="language-plaintext highlighter-rouge">TableNotFound</code> reports at <code class="language-plaintext highlighter-rouge">INFO</code> level. The Delta target does not
+exist yet, and that is how it finds out.</p>
+
+<p><img src="/assets/images/xtable-first-sync/log_signals.png" alt="The three log lines that describe a run: the first-run fallback, the success line and the failure line" loading="lazy" /></p>
+
+<p>The <code class="language-plaintext highlighter-rouge">--packages</code> list is long for a reason. Delta on Spark 3.5 uses Delta Kernel,
+which needs <code class="language-plaintext highlighter-rouge">delta-kernel-api</code> and <code class="language-plaintext highlighter-rouge">delta-kernel-defaults</code>. Leave them out and the Delta target
+fails with <code class="language-plaintext highlighter-rouge">NoClassDefFoundError: io/delta/kernel/engine/Engine</code>. Kernel’s writer has
+limits that this table does not hit, because its partition is a plain column: it cannot
+evolve a Delta table’s schema or write time and bucket partitions. The
+<a href="/ApacheXTableFormatCompatibility/">compatibility post</a> has them.</p>
+
+<h2 id="3-look-at-what-was-written">3. Look at what was written</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">ls</span> <span class="nt">-a</span> trips
+</code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>city_id=nyc  city_id=sf  _delta_log  .hoodie  metadata
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">.hoodie</code> was there before the sync. <code class="language-plaintext highlighter-rouge">metadata/</code> and <code class="language-plaintext highlighter-rouge">_delta_log/</code> are new. They
+describe the same Parquet files in Iceberg’s and Delta’s terms. The
+<a href="/ApacheXTableArchitecture/">architecture post</a>
+explains what each holds and how XTable produced it.</p>
+
+<p><img src="/assets/images/xtable-first-sync/layout_change.png" alt="The table directory before the sync and after, with metadata and the Delta log added beside the Hudi timeline" loading="lazy" /></p>
+
+<h2 id="4-read-it-as-iceberg-and-as-delta">4. Read it as Iceberg and as Delta</h2>
+
+<p>Save as <code class="language-plaintext highlighter-rouge">read_all.py</code>:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">from</span> <span class="nn">pyspark.sql</span> <span class="kn">import</span> <span class="n">SparkSession</span>
+<span class="n">spark</span> <span class="o">=</span> <span class="n">SparkSession</span><span class="p">.</span><span class="n">builder</span><span class="p">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+<span class="n">fmt</span> <span class="o">=</span> <span class="n">sys</span><span class="p">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="p">.</span><span class="n">read</span><span class="p">.</span><span class="nb">format</span><span class="p">(</span><span class="n">fmt</span><span class="p">).</span><span class="n">load</span><span class="p">(</span><span class="s">"file:///lab/trips"</span><span class="p">)</span>
+<span class="k">print</span><span class="p">(</span><span class="s">"RES"</span><span class="p">,</span> <span class="n">fmt</span><span class="p">,</span> <span class="n">df</span><span class="p">.</span><span class="n">count</span><span class="p">(),</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">df</span><span class="p">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s">"city_id"</span><span class="p">).</span><span class="n">count</span><span class="p">().</span><span class="n">collect</span><span class="p">()))</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Iceberg</span>
+/opt/spark/bin/spark-submit <span class="nt">--master</span> <span class="s1">'local[2]'</span> <span class="se">\</span>
+  <span class="nt">--packages</span> org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.9.2 <span class="se">\</span>
+  <span class="nt">--conf</span> spark.sql.extensions<span class="o">=</span>org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions <span class="se">\</span>
+  <span class="nt">--conf</span> spark.sql.catalog.spark_catalog<span class="o">=</span>org.apache.iceberg.spark.SparkSessionCatalog <span class="se">\</span>
+  read_all.py iceberg
+
+<span class="c"># Delta</span>
+/opt/spark/bin/spark-submit <span class="nt">--master</span> <span class="s1">'local[2]'</span> <span class="se">\</span>
+  <span class="nt">--packages</span> io.delta:delta-spark_2.12:3.3.2 <span class="se">\</span>
+  <span class="nt">--conf</span> spark.sql.extensions<span class="o">=</span>io.delta.sql.DeltaSparkSessionExtension <span class="se">\</span>
+  <span class="nt">--conf</span> spark.sql.catalog.spark_catalog<span class="o">=</span>org.apache.spark.sql.delta.catalog.DeltaCatalog <span class="se">\</span>
+  read_all.py delta
+</code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>RES iceberg 6 [('nyc', 3), ('sf', 3)]
+RES delta 6 [('nyc', 3), ('sf', 3)]
+</code></pre></div></div>
+
+<p>Six rows and the same count per city, from two formats the table was never written in.</p>
+
+<h2 id="5-append-and-sync-again">5. Append and sync again</h2>
+
+<p>Writing eight trips with <code class="language-plaintext highlighter-rouge">append</code> updates the six existing keys and adds two. Run
+<code class="language-plaintext highlighter-rouge">write_trips.py append 8</code> with the same command as step 1, then repeat the sync from step 2.</p>
+
+<p>This time the controller prints only the success line, with no snapshot-fallback
+message. That is how you recognise an incremental pass: it speaks up only when it has to fall back.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">ls </span>trips/metadata | <span class="nb">grep </span>json
+<span class="nb">ls </span>trips/_delta_log | <span class="nb">grep </span>json
+</code></pre></div></div>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>v1.metadata.json  v2.metadata.json  v3.metadata.json  v4.metadata.json
+00000000000000000000.json  00000000000000000001.json
+</code></pre></div></div>
+
+<p>Iceberg added <code class="language-plaintext highlighter-rouge">v4.metadata.json</code>, and Delta added a second commit. Reading Iceberg again returned
+eight rows, four per city.</p>
+
+<h2 id="what-to-check-next">What to check next</h2>
+
+<ul>
+  <li><strong>A success line is not proof.</strong> Compare counts across formats, as in the <a href="/ApacheXTableHudiSource/#check-the-converted-table">Hudi source post</a>.</li>
+  <li><strong>Try another source.</strong> The <a href="/ApacheXTableIcebergSource/">Iceberg</a> and <a href="/ApacheXTableDeltaPaimonParquetSources/">Delta, Paimon and Parquet</a> posts start from tables written by those formats.</li>
+  <li><strong>Look at the metadata.</strong> The Hudi <code class="language-plaintext highlighter-rouge">.hoodie/timeline</code>, the Iceberg manifests and the Delta JSON are all small text and Avro files you can open.</li>
+</ul>
+
+<h2 id="checked-against-the-source">Checked against the source</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Claim</th>
+      <th style="text-align: left">Where</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">The Spark runtime’s entry point and options</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">XTableSparkSync</code> in <code class="language-plaintext highlighter-rouge">xtable-spark-runtime</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">First run falls back to a snapshot sync</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ConversionController</code>, the “No previous InternalTable sync for target” branch</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">A target’s sync state decides the next mode</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">TableSyncMetadata</code>, <code class="language-plaintext highlighter-rouge">ConversionController.getFormatsToSyncIncrementally</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Delta on Spark 3.5 uses Delta Kernel</td>
+      <td style="text-align: left">Spark runtime documentation and the <code class="language-plaintext highlighter-rouge">NoClassDefFoundError</code> seen when the jars are missing</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The commands and outputs are from one clean run in Docker.</p>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<p>A conversion is four commands: write, sync, read, sync again. What to remember is how
+the controller reports it: a snapshot line on the first run, a success line on
+every run, and nothing else when an incremental pass goes well.
+The rest of the series explains what each of those lines costs and when they change.</p>
+
+<h2 id="references">References</h2>
+
+<ul>
+  <li><a href="https://xtable.apache.org/docs/how-to-spark-runtime">Run an XTable sync on Apache Spark</a></li>
+  <li><a href="/ApacheXTableArchitecture/">Apache XTable architecture</a></li>
+  <li><a href="/ApacheXTableCheatSheet/">Apache XTable cheat sheet</a></li>
+</ul>
+
+<h2 id="trademarks">Trademarks</h2>
+
+<p>Apache XTable (incubating), Apache Hudi, Apache Iceberg, Apache Spark and Apache
+are either registered trademarks or trademarks of The Apache Software Foundation
+in the United States and other countries. Delta Lake is a trademark of the Linux
+Foundation. All other marks are the property of their respective owners.</p>
+
+    </div>
+    <section class="related" id="similar_posts">
+      <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg>Related reading</h2>
+      <div class="related__grid"><a class="card card--mini" href="/ApacheXTableContributing/">
+          <span class="card--mini__date">Dec 4, 2026</span>
+          <span class="card--mini__title">Contributing to Apache XTable: sources, targets and catalogs</span>
+        </a><a class="card card--mini" href="/ApacheXTableTroubleshootingGuide/">
+          <span class="card--mini__date">Dec 4, 2026</span>
+          <span class="card--mini__title">Apache XTable troubleshooting: errors, causes and fixes</span>
+        </a><a class="card card--mini" href="/ApacheXTableProductionArchitecture/">
+          <span class="card--mini__date">Dec 4, 2026</span>
+          <span class="card--mini__title">Apache XTable in production: failure signals, retention, security</span>
+        </a><a class="card card--mini" href="/ApacheXTableIcebergSecondaryIndex/">
+          <span class="card--mini__date">Dec 4, 2026</span>
+          <span class="card--mini__title">Apache XTable secondary index: faster Iceberg point lookups</span>
+        </a></div>
+    </section>
+
+    
+<nav class="post-nav" aria-label="Previous and next post">
+  <a class="post-nav__link post-nav__link--prev" href="/ApacheXTableArchitecture/" rel="prev">
+    <span class="post-nav__label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</span>
+    <span class="post-nav__title">Apache XTable Part 1: Overview and Architecture</span>
+  </a>
+  <a class="post-nav__link post-nav__link--next" href="/ApacheXTableTableFormatSyncInternals/" rel="next">
+    <span class="post-nav__label">Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <span class="post-nav__title">Inside Apache XTable: from source metadata to target commits</span>
+  </a>
+</nav>
+
+    <section class="share">
+  <h2 class="share__title">Found this useful? Pass it on</h2>
+  <ul class="share__list">
+    <li>
+      <a class="share__link" target="_blank" rel="noopener"
+         href="https://twitter.com/intent/tweet?text=Apache%20XTable%20quickstart:%20Hudi%20to%20Iceberg%20and%20Delta%20in%2015%20minutes&url=https://rangareddy.github.io/ApacheXTableFirstSync/&via=avula_ranga">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M17.4 3h3.3l-7.2 8.2L22 21h-6.2l-4.4-5.8L6.3 21H3l7.5-8.6L2.7 3H9l4.1 5.4Zm-1.1 16h1.8L7.2 4.8H5.3Z"/></svg><span>Share on X</span>
+      </a>
+    </li>
+    <li>
+      <a class="share__link" target="_blank" rel="noopener"
+         href="https://www.linkedin.com/sharing/share-offsite/?url=https://rangareddy.github.io/ApacheXTableFirstSync/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.83v1.57h.05a4.2 4.2 0 0 1 3.78-2.07c4.04 0 4.79 2.66 4.79 6.11V21h-4v-5.06c0-1.5-.03-3.44-2.1-3.44-2.1 0-2.42 1.64-2.42 3.33V21h-3.93Z"/></svg><span>Share on LinkedIn</span>
+      </a>
+    </li>
+    <li>
+      <button class="share__link" type="button" id="copyLink" data-url="https://rangareddy.github.io/ApacheXTableFirstSync/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg><span class="copyLink__label">Copy link</span>
+      </button>
+    </li>
+  </ul>
+</section>
+
+    <section class="support">
+  <div class="support__body">
+    <h2>Found this useful?</h2>
+    <p>These posts and tools are free. If one saved you an afternoon, you can buy me a coffee.</p>
+  </div>
+  <a class="btn btn--primary" href="https://www.paypal.com/paypalme/rangareddyavula" target="_blank" rel="noopener">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7 3.1c0 5-7 9.4-7 9.4Z"/></svg>Buy me a coffee
+  </a>
+</section>
+
+    
+<section class="comments">
+  <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg>Comments</h2>
+  <p class="comments__note">Questions, corrections and reviews are welcome. Sign in with GitHub to post;
+    comments are stored in this site's public GitHub Discussions.</p>
+  <script src="https://giscus.app/client.js"
+          data-repo="rangareddy/rangareddy.github.io"
+          data-repo-id="R_kgDOUeUd0g"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOUeUd0s4DJeTX"
+          data-mapping="pathname"
+          data-strict="1"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="en"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async></script>
+  <noscript>Comments need JavaScript. You can also reply on
+    <a href="https://www.linkedin.com/in/rangareddy1988/">LinkedIn</a>.</noscript>
+</section>
+
+  </article>
+
+  <aside class="rail" aria-label="Sidebar">
+  <div class="rail__inner">
+    
+<section class="panel panel--toc" id="tocPanel" hidden>
+  <h2 class="panel__title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>On this page</h2>
+  <nav class="toc" id="toc"></nav>
+</section>
+<section class="panel panel--popular" id="popularPanel" hidden>
+  <h2 class="panel__title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>Most read</h2>
+  <ol class="rail-list rail-list--numbered" id="popularList">
+    <li data-views-for="/ApacheXTableContributing/" hidden>
+      <a href="/ApacheXTableContributing/">Apache XTable Contributing</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableTroubleshootingGuide/" hidden>
+      <a href="/ApacheXTableTroubleshootingGuide/">Apache XTable Troubleshooting</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableProductionArchitecture/" hidden>
+      <a href="/ApacheXTableProductionArchitecture/">Apache XTable In Production</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableIcebergSecondaryIndex/" hidden>
+      <a href="/ApacheXTableIcebergSecondaryIndex/">Apache XTable Secondary Index</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiIcebergPluggableTableFormat/" hidden>
+      <a href="/ApacheHudiIcebergPluggableTableFormat/">Apache Hudi Writes Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableCatalogSync/" hidden>
+      <a href="/ApacheXTableCatalogSync/">Apache XTable CatalogSync</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableSparkRuntime/" hidden>
+      <a href="/ApacheXTableSparkRuntime/">Apache XTable Spark Runtime</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableRunSyncGuide/" hidden>
+      <a href="/ApacheXTableRunSyncGuide/">Apache XTable RunSync Guide</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableFormatCompatibility/" hidden>
+      <a href="/ApacheXTableFormatCompatibility/">Apache XTable Compatibility</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableTableFormatSyncInternals/" hidden>
+      <a href="/ApacheXTableTableFormatSyncInternals/">Apache XTable Sync Internals</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableFirstSync/" hidden>
+      <a href="/ApacheXTableFirstSync/">Apache XTable First Sync</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableArchitecture/" hidden>
+      <a href="/ApacheXTableArchitecture/">Apache XTable Overview and Architecture</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableCheatSheet/" hidden>
+      <a href="/ApacheXTableCheatSheet/">Apache XTable Cheat Sheet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableDeltaPaimonParquetSources/" hidden>
+      <a href="/ApacheXTableDeltaPaimonParquetSources/">Apache XTable Other Sources</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableIcebergSource/" hidden>
+      <a href="/ApacheXTableIcebergSource/">Apache XTable Iceberg Source</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableHudiSource/" hidden>
+      <a href="/ApacheXTableHudiSource/">Apache XTable Hudi Source</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableIncrementalSync/" hidden>
+      <a href="/ApacheXTableIncrementalSync/">Apache XTable Incremental Sync</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergInterviewQuestions/" hidden>
+      <a href="/ApacheIcebergInterviewQuestions/">Apache Iceberg Interview Questions</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark4FeaturesByRelease/" hidden>
+      <a href="/ApacheSpark4FeaturesByRelease/">Spark 4.x Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark43WhatsNew/" hidden>
+      <a href="/ApacheSpark43WhatsNew/">Spark 4.3 Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark42WhatsNew/" hidden>
+      <a href="/ApacheSpark42WhatsNew/">Spark 4.2 Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark41WhatsNew/" hidden>
+      <a href="/ApacheSpark41WhatsNew/">Spark 4.1 Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark40WhatsNew/" hidden>
+      <a href="/ApacheSpark40WhatsNew/">Spark 4.0 Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/GitHubRepoUrlTricks/" hidden>
+      <a href="/GitHubRepoUrlTricks/">GitHub URL Tricks</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/SystemDesignForDataEngineers/" hidden>
+      <a href="/SystemDesignForDataEngineers/">Data System Design</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/RemoteJobWebsites/" hidden>
+      <a href="/RemoteJobWebsites/">50 Job Websites</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/DataEngineerInterviewQuestionsByCompany/" hidden>
+      <a href="/DataEngineerInterviewQuestionsByCompany/">Top Data Engineer Interview Questions</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIceberg1120UpgradeGuide/" hidden>
+      <a href="/ApacheIceberg1120UpgradeGuide/">Apache Iceberg 1.12.0 Upgrade Guide</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/DataModelingForDataEngineers/" hidden>
+      <a href="/DataModelingForDataEngineers/">Data Modeling</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkOnKubernetes/" hidden>
+      <a href="/ApacheSparkOnKubernetes/">Spark on Kubernetes</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkArchitecture/" hidden>
+      <a href="/ApacheSparkArchitecture/">Apache Spark Architecture: From Action to Task Execution</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkCheatSheet/" hidden>
+      <a href="/ApacheSparkCheatSheet/">Apache Spark Cheat Sheet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/OpenTableFormats/" hidden>
+      <a href="/OpenTableFormats/">Hudi vs Iceberg vs Delta Lake</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/DatalakeDockerDemos/" hidden>
+      <a href="/DatalakeDockerDemos/">Datalake Docker Demos</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergWhyItExists/" hidden>
+      <a href="/ApacheIcebergWhyItExists/">Why Iceberg Exists</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiGuide/" hidden>
+      <a href="/ApacheHudiGuide/">Getting Started with Apache Hudi</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergLocalPlayground/" hidden>
+      <a href="/ApacheIcebergLocalPlayground/">Apache Iceberg Playground</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheParquetTools/" hidden>
+      <a href="/ApacheParquetTools/">Parquet Command Line Tools</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkSubmitFormatter/" hidden>
+      <a href="/ApacheSparkSubmitFormatter/">Spark Submit Formatter</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkConfigurationGenerator/" hidden>
+      <a href="/ApacheSparkConfigurationGenerator/">Spark Configuration Generator</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergThreeTierArchitecture/" hidden>
+      <a href="/ApacheIcebergThreeTierArchitecture/">Apache Iceberg Three Tiers</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergCheatSheet/" hidden>
+      <a href="/ApacheIcebergCheatSheet/">Apache Iceberg Cheat Sheet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkCatalystOptimizer/" hidden>
+      <a href="/ApacheSparkCatalystOptimizer/">Spark Catalyst Optimizer</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkAQE/" hidden>
+      <a href="/ApacheSparkAQE/">Spark Adaptive Query Execution</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkJoinsInDepth/" hidden>
+      <a href="/ApacheSparkJoinsInDepth/">Join Strategies in Apache Spark</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkMemoryManagement/" hidden>
+      <a href="/ApacheSparkMemoryManagement/">Spark Memory Management: Heap, Execution, Storage, and Container Sizing</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiArchitecture/" hidden>
+      <a href="/ApacheHudiArchitecture/">Inside Apache Hudi Architecture</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiIndexTypes/" hidden>
+      <a href="/ApacheHudiIndexTypes/">Hudi Index Types</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiMergeOnRead/" hidden>
+      <a href="/ApacheHudiMergeOnRead/">Hudi Merge-on-Read</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiCheatSheet/" hidden>
+      <a href="/ApacheHudiCheatSheet/">Apache Hudi Cheat Sheet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergArchitecture/" hidden>
+      <a href="/ApacheIcebergArchitecture/">Inside Apache Iceberg Architecture</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergCatalogs/" hidden>
+      <a href="/ApacheIcebergCatalogs/">Apache Iceberg Catalogs</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergWritePath/" hidden>
+      <a href="/ApacheIcebergWritePath/">Apache Iceberg Write Path</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergReadPath/" hidden>
+      <a href="/ApacheIcebergReadPath/">Apache Iceberg Read Path</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergFormatVersions/" hidden>
+      <a href="/ApacheIcebergFormatVersions/">Apache Iceberg Format Versions</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergSchemaEvolution/" hidden>
+      <a href="/ApacheIcebergSchemaEvolution/">Apache Iceberg Schema Evolution</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergPartitioning/" hidden>
+      <a href="/ApacheIcebergPartitioning/">Apache Iceberg Partitioning</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergIngestion/" hidden>
+      <a href="/ApacheIcebergIngestion/">Apache Iceberg Ingestion</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkShuffleInternals/" hidden>
+      <a href="/ApacheSparkShuffleInternals/">Spark Shuffle Internals: Writer Selection, Spill, and Fetch Recovery</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkDataSkew/" hidden>
+      <a href="/ApacheSparkDataSkew/">Spark Data Skew: Diagnose Hot Partitions and Choose the Right Fix</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkPerformanceOptimization/" hidden>
+      <a href="/ApacheSparkPerformanceOptimization/">Spark Performance Tuning</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkDataFusionComet/" hidden>
+      <a href="/ApacheSparkDataFusionComet/">Native Spark Execution: Gluten vs. DataFusion Comet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkReleaseHistory/" hidden>
+      <a href="/ApacheSparkReleaseHistory/">Apache Spark Release History: Defaults, Removals, and Upgrade Risks</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkConnect/" hidden>
+      <a href="/ApacheSparkConnect/">Apache Spark Connect: How the Client-Server Protocol Works</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkStructuredStreamingInternals/" hidden>
+      <a href="/ApacheSparkStructuredStreamingInternals/">Spark Streaming Checkpoints</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergStreamingIngestion/" hidden>
+      <a href="/ApacheIcebergStreamingIngestion/">Streaming Into Apache Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergCopyOnWriteMergeOnRead/" hidden>
+      <a href="/ApacheIcebergCopyOnWriteMergeOnRead/">Apache Iceberg Copy-on-Write vs Merge-on-Read</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergCdcPipelines/" hidden>
+      <a href="/ApacheIcebergCdcPipelines/">CDC Into Apache Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergTimeTravel/" hidden>
+      <a href="/ApacheIcebergTimeTravel/">Apache Iceberg Time Travel</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkConnectIceberg/" hidden>
+      <a href="/ApacheSparkConnectIceberg/">Spark Connect with Apache Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkConnectHudi/" hidden>
+      <a href="/ApacheSparkConnectHudi/">Spark Connect with Apache Hudi</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkIcebergPolaris/" hidden>
+      <a href="/ApacheSparkIcebergPolaris/">Apache Iceberg on Polaris</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiKeyGenerators/" hidden>
+      <a href="/ApacheHudiKeyGenerators/">Hudi Key Generators</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkIcebergSubmitCommand/" hidden>
+      <a href="/ApacheSparkIcebergSubmitCommand/">Generate spark-submit Commands for Iceberg Catalogs</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergBranchingTagging/" hidden>
+      <a href="/ApacheIcebergBranchingTagging/">Apache Iceberg Branching and Tagging</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiTableMaintenance/" hidden>
+      <a href="/ApacheHudiTableMaintenance/">Apache Hudi Table Maintenance</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergTableMaintenance/" hidden>
+      <a href="/ApacheIcebergTableMaintenance/">Apache Iceberg Table Maintenance</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiConcurrencyControl/" hidden>
+      <a href="/ApacheHudiConcurrencyControl/">Hudi Concurrency Control</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergInteroperability/" hidden>
+      <a href="/ApacheIcebergInteroperability/">Apache Iceberg Interoperability</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergViews/" hidden>
+      <a href="/ApacheIcebergViews/">Apache Iceberg Views</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergHiveMigration/" hidden>
+      <a href="/ApacheIcebergHiveMigration/">Hive To Apache Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergSortingClustering/" hidden>
+      <a href="/ApacheIcebergSortingClustering/">Apache Iceberg Sorting and Clustering</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergProductionGuide/" hidden>
+      <a href="/ApacheIcebergProductionGuide/">Apache Iceberg In Production</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiIncrementalProcessing/" hidden>
+      <a href="/ApacheHudiIncrementalProcessing/">Hudi Incremental Processing</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkHudiCustomLogging/" hidden>
+      <a href="/ApacheSparkHudiCustomLogging/">Spark and Hudi Logging</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkTroubleshootingPlaybook/" hidden>
+      <a href="/ApacheSparkTroubleshootingPlaybook/">Spark JVM Troubleshooting: Logging, Class Loading, Stack Size, and Proxies</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkStreamingCustomLogging/" hidden>
+      <a href="/ApacheSparkStreamingCustomLogging/">Spark Streaming Logging</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/KerberoSetup/" hidden>
+      <a href="/KerberoSetup/">Kerberos Setup on Linux</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkInterviewQuestions/" hidden>
+      <a href="/ApacheSparkInterviewQuestions/">Top Apache Spark Interview Questions</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+  </ol>
+</section>
+<section class="panel">
+  <h2 class="panel__title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg>Start here</h2>
+  <ol class="rail-list rail-list--numbered">
+    <li>
+      <a href="/ApacheXTableContributing/">
+        Contributing to Apache XTable: sources, targets and catalogs
+        <time datetime="2026-12-04T18:00:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableTroubleshootingGuide/">
+        Apache XTable troubleshooting: errors, causes and fixes
+        <time datetime="2026-12-04T17:50:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableProductionArchitecture/">
+        Apache XTable in production: failure signals, retention, security
+        <time datetime="2026-12-04T17:40:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableIcebergSecondaryIndex/">
+        Apache XTable secondary index: faster Iceberg point lookups
+        <time datetime="2026-12-04T17:30:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheHudiIcebergPluggableTableFormat/">
+        Apache Hudi writes Iceberg: one write, two table formats
+        <time datetime="2026-12-04T17:20:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableCatalogSync/">
+        Apache XTable CatalogSync: register tables in Hive and Glue
+        <time datetime="2026-12-04T17:10:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableSparkRuntime/">
+        Apache XTable on Spark: the CLI, the API and what they report
+        <time datetime="2026-12-04T17:00:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableRunSyncGuide/">
+        Apache XTable RunSync: every option, and why failures exit 0
+        <time datetime="2026-12-04T16:50:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+  </ol>
+</section>
+<section class="panel">
+  <h2 class="panel__title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>Categories</h2>
+  <ul class="rail-list rail-list--rows">
+    <li>
+      <a href="/category/#career">
+        <span>Career</span>
+        <span class="badge">1</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#hudi">
+        <span>Hudi</span>
+        <span class="badge">12</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#iceberg">
+        <span>Iceberg</span>
+        <span class="badge">25</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#interview">
+        <span>Interview</span>
+        <span class="badge">5</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#lakehouse">
+        <span>Lakehouse</span>
+        <span class="badge">19</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#linux">
+        <span>Linux</span>
+        <span class="badge">1</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#spark">
+        <span>Spark</span>
+        <span class="badge">24</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#tools">
+        <span>Tools</span>
+        <span class="badge">2</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+
+  </div>
+</aside>
+
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="shell site-footer__grid">
+    <div class="site-footer__about">
+      <a href="/" class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">RR</span>
+        <span class="brand__name">Ranga Reddy</span>
+      </a>
+      <p>Deep-dives, troubleshooting playbooks and interactive tools for Apache Spark, Iceberg, Hudi, Delta Lake and Kafka — from an Apache Hudi contributor and Cloudera's former Spark–Iceberg backline engineer.</p>
+    </div>
+
+    <div class="site-footer__col">
+      <h2>Explore</h2>
+      <ul class="footer-links">
+        <li>
+          <a href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span>Home</span></a>
+        </li>
+        <li>
+          <a href="/guides/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg><span>Guides</span>
+          </a>
+        </li>
+        <li>
+          <a href="/archive/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M9.5 12h5"/></svg><span>Archive</span>
+          </a>
+        </li>
+        <li>
+          <a href="/category/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg><span>Categories</span>
+          </a>
+        </li>
+        <li>
+          <a href="/links/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5L12 6.5"/><path d="M14 10.5a3.5 3.5 0 0 0-5 0L5.5 14a3.5 3.5 0 0 0 5 5L12 17.5"/></svg><span>Links</span>
+          </a>
+        </li>
+        <li>
+          <a href="/about/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7 3.1c0 5-7 9.4-7 9.4Z"/></svg><span>About Me</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2>You can contact me</h2>
+      <ul class="footer-links">
+        <li>
+          <a href="https://github.com/rangareddy">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-1.76c-2.92.64-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.95-.65.07-.64.07-.64 1.06.08 1.61 1.09 1.61 1.09.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.67-1.4-2.33-.27-4.79-1.17-4.79-5.2 0-1.15.42-2.09 1.1-2.83-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.9 1.08a10.1 10.1 0 0 1 5.28 0c2.01-1.36 2.9-1.08 2.9-1.08.57 1.45.21 2.52.1 2.79.68.74 1.1 1.68 1.1 2.83 0 4.04-2.47 4.93-4.81 5.19.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5Z"/></svg><span>GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/rangareddy1988/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.83v1.57h.05a4.2 4.2 0 0 1 3.78-2.07c4.04 0 4.79 2.66 4.79 6.11V21h-4v-5.06c0-1.5-.03-3.44-2.1-3.44-2.1 0-2.42 1.64-2.42 3.33V21h-3.93Z"/></svg><span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://twitter.com/avula_ranga">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M17.4 3h3.3l-7.2 8.2L22 21h-6.2l-4.4-5.8L6.3 21H3l7.5-8.6L2.7 3H9l4.1 5.4Zm-1.1 16h1.8L7.2 4.8H5.3Z"/></svg><span>X</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://stackoverflow.com/users/1918962/ranga-reddy">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M17.6 21v-5h2v7H4.4v-7h2v5Zm-9.2-2.4h9v-2h-9Zm.2-4.3 8.8 1.85.42-1.95-8.8-1.86Zm1.16-4.3 8.15 3.8.85-1.82-8.15-3.8ZM12 3l-1.6 1.2 5.4 7.25 1.6-1.2Z"/></svg><span>Stack Overflow</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:rangareddy.avula@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Email</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="shell site-footer__legal"><p>&copy; <span id="footerYear">2026</span> Ranga Reddy. All rights reserved.</p><p class="site-footer__stats" id="siteTotals" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></svg><span id="siteVisits"></span> visits
+      <span aria-hidden="true">&middot;</span>
+      <span id="siteRecent"></span> in the last 30 days
+      <a href="/stats/">See all stats</a>
+    </p>
+  </div>
+</footer>
+
+<a class="back-to-top" id="backToTop" href="#top" aria-label="Back to top" title="Back to top">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</a>
+
+  <script>window.GOATCOUNTER_CODE = "rangareddy";</script>
+  <script src="/js/site.js?v=1796482940"></script>
+  
+<script data-goatcounter="https://rangareddy.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+</body>
+
+</html>

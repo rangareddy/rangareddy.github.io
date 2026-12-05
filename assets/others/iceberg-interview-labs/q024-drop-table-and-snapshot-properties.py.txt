@@ -1,0 +1,21 @@
+# Question 24: What is the difference between DROP TABLE and DROP TABLE PURGE?
+# Verified on Spark 3.5.9 with Iceberg 1.12.0. Save as a .py file and run with ./run-py.sh
+
+from pyspark.sql import SparkSession
+import os
+spark = (SparkSession.builder.master("local[2]").config("spark.sql.catalogImplementation","in-memory").config("spark.ui.enabled","false")
+  .config("spark.hadoop.fs.defaultFS","file:///").config("spark.sql.warehouse.dir","file:///tmp/wh")
+  .config("spark.sql.extensions","org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+  .config("spark.sql.catalog.demo","org.apache.iceberg.spark.SparkCatalog")
+  .config("spark.sql.catalog.demo.type","hadoop").config("spark.sql.catalog.demo.warehouse","file:///tmp/iw").getOrCreate())
+spark.sparkContext.setLogLevel("ERROR")
+spark.sql("CREATE NAMESPACE IF NOT EXISTS demo.dp")
+spark.sql("CREATE TABLE demo.dp.keep (id BIGINT) USING iceberg")
+spark.sql("INSERT INTO demo.dp.keep VALUES (1),(2)")
+print("before:", sorted(os.listdir("/tmp/iw/dp/keep")), flush=True)
+spark.sql("DROP TABLE demo.dp.keep")
+print("after plain DROP:", os.path.exists("/tmp/iw/dp/keep"), flush=True)
+spark.sql("CREATE TABLE demo.dp.t (id BIGINT) USING iceberg")
+spark.range(3).write.format("iceberg").option("snapshot-property.job","nightly_load").option("snapshot-property.run_id","2026-12-02").mode("append").save("demo.dp.t")
+r=spark.sql("SELECT summary['job'] job, summary['run_id'] run_id FROM demo.dp.t.snapshots").collect()
+print("summary:", [tuple(x) for x in r], flush=True)

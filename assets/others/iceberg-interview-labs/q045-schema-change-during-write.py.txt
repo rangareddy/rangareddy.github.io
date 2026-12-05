@@ -1,0 +1,30 @@
+# Question 45: What happens if the schema changes while a job is writing?
+# Verified on Spark 3.5.9 with Iceberg 1.12.0. Save as a .py file and run with ./run-py.sh
+
+from pyspark.sql import SparkSession
+import threading, time
+spark = (SparkSession.builder.master("local[4]").config("spark.sql.catalogImplementation","in-memory").config("spark.ui.enabled","false")
+  .config("spark.hadoop.fs.defaultFS","file:///").config("spark.sql.warehouse.dir","file:///tmp/wh")
+  .config("spark.sql.extensions","org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+  .config("spark.sql.catalog.demo","org.apache.iceberg.spark.SparkCatalog")
+  .config("spark.sql.catalog.demo.type","hadoop").config("spark.sql.catalog.demo.warehouse","file:///tmp/iw").getOrCreate())
+spark.sparkContext.setLogLevel("ERROR")
+spark.sql("CREATE NAMESPACE IF NOT EXISTS demo.sc")
+spark.sql("CREATE TABLE demo.sc.t (id BIGINT, name STRING) USING iceberg")
+spark.sql("INSERT INTO demo.sc.t VALUES (1,'a')")
+result = {}
+def writer():
+    try:
+        df = spark.range(100, 105).selectExpr("id", "cast(id as string) as name", "reflect('java.lang.Thread','sleep',cast(3000 as long)) as s").drop("s")
+        df.writeTo("demo.sc.t").append()
+        result["write"] = "committed"
+    except Exception as e:
+        result["write"] = "FAILED: " + str(e).split("\n")[0][:200]
+th = threading.Thread(target=writer); th.start()
+time.sleep(1.5)
+spark.sql("ALTER TABLE demo.sc.t ADD COLUMN country STRING")
+print("schema changed while the write was running", flush=True)
+th.join()
+print("write:", result["write"], flush=True)
+print("columns:", spark.table("demo.sc.t").columns, flush=True)
+print("rows:", [tuple(r) for r in spark.sql("SELECT * FROM demo.sc.t ORDER BY id").collect()], flush=True)
