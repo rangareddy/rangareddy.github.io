@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><title>Apache XTable cheat sheet: one table, every format</title><meta name="description" content="One page to keep open while you work: what XTable converts, where the metadata lands, the build, every RunSync flag, how a sync chooses…">
+  <meta name="author" content="Ranga Reddy">
+  <link rel="canonical" href="https://rangareddy.github.io/ApacheXTableCheatSheet/">
+  <meta name="google-site-verification" content="p3-xmuuDZGnVmE6SSwGmQ2JXJDhDsZPAh79ydnDlQA4">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:site_name" content="Ranga Reddy">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Apache XTable cheat sheet: one table, every format">
+  <meta property="og:description" content="One page to keep open while you work: what XTable converts, where the metadata lands, the build, every RunSync flag, how a sync chooses…">
+  <meta property="og:url" content="https://rangareddy.github.io/ApacheXTableCheatSheet/">
+  <meta property="og:image" content="https://rangareddy.github.io/assets/images/covers/ApacheXTableCheatSheet.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@avula_ranga">
+  <meta name="twitter:title" content="Apache XTable cheat sheet: one table, every format">
+  <meta name="twitter:description" content="One page to keep open while you work: what XTable converts, where the metadata lands, the build, every RunSync flag, how a sync chooses…">
+  <meta name="twitter:image" content="https://rangareddy.github.io/assets/images/covers/ApacheXTableCheatSheet.png">
+  <meta property="article:published_time" content="2026-12-04T15:00:00+05:30">
+
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="16x16" href="/assets/images/icons/icon-16.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icons/icon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/icons/icon-48.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/icon-180.png?v=2">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="shortcut icon" href="/favicon.ico?v=2" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+  <link rel="stylesheet" href="/css/main.css?v=1796455919">
+
+  <link rel="alternate" type="application/atom+xml" title="Ranga Reddy"
+    href="https://rangareddy.github.io/feed.xml">
+
+  <script>
+    /* Apply the saved colour scheme before first paint so the page never flashes. */
+    (function () {
+      // Marks that JS is available. Rules that depend on site.js (relocating the
+      // kramdown table of contents, for one) are scoped to .js so a no-script
+      // visitor still gets the inline version.
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Apache XTable cheat sheet: one table, every format",
+    "description": "One page to keep open while you work: what XTable converts, where the metadata lands, the build, every RunSync flag, how a sync chooses between a full and an incremental pass, and a troubleshooting table, each one run against the latest release, with links to the in-depth posts.",
+    "url": "https://rangareddy.github.io/ApacheXTableCheatSheet/",
+    "datePublished": "2026-12-04T15:00:00+05:30",
+    "dateModified": "2026-12-04T21:58:51+05:30",
+    "inLanguage": "en",
+    "image": "https://rangareddy.github.io/assets/images/covers/ApacheXTableCheatSheet.png",
+    "keywords": "XTable, Hudi, Iceberg, Delta, Paimon, Reference",
+    "articleSection": "Lakehouse",
+    "author": { "@type": "Person", "name": "Ranga Reddy" },
+    "publisher": { "@type": "Person", "name": "Ranga Reddy" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rangareddy.github.io/ApacheXTableCheatSheet/" }
+  }
+  </script><script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Ranga Reddy", "item": "https://rangareddy.github.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Lakehouse", "item": "https://rangareddy.github.io/category/#lakehouse" },
+      { "@type": "ListItem", "position": 3, "name": "Apache XTable cheat sheet: one table, every format", "item": "https://rangareddy.github.io/ApacheXTableCheatSheet/" }
+    ]
+  }
+  </script>
+</head>
+
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="shell site-header__inner">
+    <a href="/" class="brand">
+      <span class="brand__mark" aria-hidden="true">RR</span>
+      <span class="brand__text">
+        <span class="brand__name">Ranga Reddy</span>
+        <span class="brand__role">Senior Data Engineer/Architect</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <ul class="site-nav__list">
+        <li>
+          <a class="site-nav__link" href="/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/guides/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg><span>Guides</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/archive/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M9.5 12h5"/></svg><span>Archive</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/category/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg><span>Categories</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/links/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5L12 6.5"/><path d="M14 10.5a3.5 3.5 0 0 0-5 0L5.5 14a3.5 3.5 0 0 0 5 5L12 17.5"/></svg><span>Links</span>
+          </a>
+        </li>
+        <li>
+          <a class="site-nav__link"
+             href="/about/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7 3.1c0 5-7 9.4-7 9.4Z"/></svg><span>About Me</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="icon-btn" href="/search/" title="Search posts" aria-label="Search posts">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme"
+              title="Switch between light and dark">
+        <span class="icon-btn__sun"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg></span>
+        <span class="icon-btn__moon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+      </button>
+      <button class="icon-btn icon-btn--menu" id="navToggle" type="button" aria-controls="siteNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="icon-btn__open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="icon-btn__close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      </button>
+    </div>
+  </div>
+  <div class="read-progress" id="readProgress" aria-hidden="true"><span></span></div>
+</header>
+
+
+  <main id="main">
+    <div class="shell layout layout--with-rail">
+  <article class="layout__main">
+    <header class="post-head">
+      <a class="crumb" href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All posts</a>
+      <img class="post-head__cover" src="/assets/images/covers/ApacheXTableCheatSheet.png"
+           alt="" width="1200" height="525" decoding="async" />
+      <h1 class="post-head__title">Apache XTable cheat sheet: one table, every format</h1>
+      <p class="post-head__lede">One page to keep open while you work: what XTable converts, where the metadata lands, the build, every RunSync flag, how a sync chooses between a full and an incremental pass, and a troubleshooting table, each one run against the latest release, with links to the in-depth posts.</p>
+      <div class="meta">
+  <span class="meta__item">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/></svg>
+    <time datetime="2026-12-04T15:00:00+05:30">Dec 4, 2026</time>
+  </span><span class="meta__item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>19 min read</span>
+  <span class="meta__item meta__views" data-views-for="/ApacheXTableCheatSheet/" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><span class="meta__views-n"></span>
+  </span>
+  <a class="chip chip--cat" href="/category/#lakehouse">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.4l1.8 2.3h7.8a2 2 0 0 1 2 2v8.2a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg>Lakehouse
+  </a>
+</div>
+
+      
+<ul class="tag-list">
+  <li><a class="chip" href="/tag/#xtable">#XTable</a></li>
+  <li><a class="chip" href="/tag/#hudi">#Hudi</a></li>
+  <li><a class="chip" href="/tag/#iceberg">#Iceberg</a></li>
+  <li><a class="chip" href="/tag/#delta">#Delta</a></li>
+  <li><a class="chip" href="/tag/#paimon">#Paimon</a></li>
+  <li><a class="chip" href="/tag/#reference">#Reference</a></li>
+</ul>
+
+    </header>
+
+    <div class="prose" id="postBody" itemscope itemtype="https://schema.org/BlogPosting">
+      <ul id="markdown-toc">
+  <li><a href="#what-does-xtable-actually-do" id="markdown-toc-what-does-xtable-actually-do">What does XTable actually do?</a></li>
+  <li><a href="#from-onetable-to-apache-xtable" id="markdown-toc-from-onetable-to-apache-xtable">From OneTable to Apache XTable</a></li>
+  <li><a href="#which-formats-convert-to-which" id="markdown-toc-which-formats-convert-to-which">Which formats convert to which?</a></li>
+  <li><a href="#where-does-the-converted-metadata-land" id="markdown-toc-where-does-the-converted-metadata-land">Where does the converted metadata land?</a></li>
+  <li><a href="#architecture-source-model-controller-and-target" id="markdown-toc-architecture-source-model-controller-and-target">Architecture: source, model, controller and target</a></li>
+  <li><a href="#what-ships-in-050" id="markdown-toc-what-ships-in-050">What ships in 0.5.0?</a></li>
+  <li><a href="#how-do-i-build-it" id="markdown-toc-how-do-i-build-it">How do I build it?</a>    <ul>
+      <li><a href="#verify-the-release-before-you-build-it" id="markdown-toc-verify-the-release-before-you-build-it">Verify the release before you build it</a></li>
+    </ul>
+  </li>
+  <li><a href="#every-runsync-flag" id="markdown-toc-every-runsync-flag">Every RunSync flag</a></li>
+  <li><a href="#full-and-incremental-sync" id="markdown-toc-full-and-incremental-sync">Full and incremental sync</a></li>
+  <li><a href="#trying-it-without-installing-anything" id="markdown-toc-trying-it-without-installing-anything">Trying it without installing anything</a></li>
+  <li><a href="#troubleshooting-symptom-cause-fix" id="markdown-toc-troubleshooting-symptom-cause-fix">Troubleshooting: symptom, cause, fix</a></li>
+  <li><a href="#questions-that-come-up" id="markdown-toc-questions-that-come-up">Questions that come up</a></li>
+  <li><a href="#where-each-topic-lives" id="markdown-toc-where-each-topic-lives">Where each topic lives</a></li>
+  <li><a href="#key-takeaways" id="markdown-toc-key-takeaways">Key takeaways</a></li>
+  <li><a href="#references" id="markdown-toc-references">References</a></li>
+  <li><a href="#trademarks" id="markdown-toc-trademarks">Trademarks</a></li>
+</ul>
+
+<blockquote>
+  <p><strong>Download:</strong> <a href="/assets/others/Apache_XTable_Cheat_Sheet.pdf">Apache XTable cheat sheet as a PDF</a> (1.9 MB), to keep offline or print.</p>
+</blockquote>
+
+<blockquote>
+  <p><strong>TL;DR</strong></p>
+
+  <p>XTable does not copy data. It reads one table’s metadata in one open table format and writes parallel metadata for the same Parquet files in one or more other formats.</p>
+
+  <p>Everything else follows from that sentence:</p>
+
+  <ul>
+    <li>Storage cost is close to zero. Only metadata is written, beside the data.</li>
+    <li>The source is canonical. A dataset names one <code class="language-plaintext highlighter-rouge">sourceFormat</code> and one or more targets, and nothing merges two sources into one target.</li>
+    <li>The format list lives in one file, <code class="language-plaintext highlighter-rouge">xtable-conversion-defaults.yaml</code>. Hudi, Iceberg and Delta convert in both directions, Paimon is source only, and Parquet is a source only through a converters config.</li>
+    <li>Translation is bounded by what metadata can express. Hudi log files, Delta and Iceberg deletion vectors and Delta generated columns do not carry over, and a Paimon primary-key table converts only its compacted files.</li>
+    <li>A target is a projection. Readers see the last successful sync, so treat one format as the writer and the rest as read-only.</li>
+    <li>Sync is a job. <code class="language-plaintext highlighter-rouge">RunSync</code> is a plain Java CLI that runs once or loops with <code class="language-plaintext highlighter-rouge">--continuousMode</code>, and the Spark runtime jar runs the same sync inside a Spark job. Neither sits in the query path.</li>
+    <li>Sync state lives in the target. Each target’s metadata records the last synced source commit, so the next run catches up from there and takes a full pass when it finds no record.</li>
+    <li>The metadata lands inside the table path, so the sync needs write access to that path. Read-only access to the source table is not enough.</li>
+    <li>Files are shared, so retention is shared. If the source cleaner deletes a file before the next sync, the target still lists it and reads fail until a sync runs again.</li>
+    <li>The latest release adds a Spark runtime that syncs inside your own job and a Hudi-backed secondary index for Iceberg point lookups.</li>
+    <li>Engines do not know XTable exists. After a sync, Trino reading the Iceberg copy has no idea Hudi wrote the files.</li>
+  </ul>
+</blockquote>
+
+<p>There is a particular kind of meeting where someone says the data is in Hudi and
+someone else says their warehouse only reads Iceberg, and the next forty minutes
+go on who is going to maintain the copy. XTable removes the meeting. The Parquet
+files stay exactly where they are, and a second set of metadata appears beside
+the first describing the same files in another format.</p>
+
+<p>This is the reference page for doing that: what converts to what, where the
+output lands, how to build the tool, every flag it takes, and the errors you are
+likely to meet. Keep it open in a tab while you work.
+Everything on it was run against <code class="language-plaintext highlighter-rouge">0.5.0-incubating</code>, released on 23 November
+2026, and steps that failed are recorded as failures.</p>
+
+<p>Assumed knowledge: you have at least one lakehouse table already. For how XTable
+decides between a full and an incremental pass, see
+<a href="/ApacheXTableIncrementalSync/">Apache XTable incremental sync</a>.</p>
+
+<h2 id="what-does-xtable-actually-do">What does XTable actually do?</h2>
+
+<p>It reads the metadata of a table you already have, builds a format-neutral
+description of it in memory, and writes that description out in the metadata
+language of another format. The Parquet files are never rewritten and
+their rows are never read. XTable reads a file’s footer only when the source’s
+own metadata lacks the statistics it needs.</p>
+
+<p><img src="/assets/images/xtable-cheat-sheet/one_copy.png" alt="One set of Parquet files carrying a Hudi timeline, Iceberg metadata and a Delta log, each read by the engines that support that format" loading="lazy" /></p>
+
+<p>Three consequences follow:</p>
+
+<ul>
+  <li><strong>A conversion costs metadata time, not data time.</strong> The work scales with how many commits and files the table has, not with how many rows.</li>
+  <li><strong>There is one copy of the data.</strong> The formats can differ only in how they describe the same files, so the data itself cannot drift.</li>
+  <li><strong>It is not a runtime.</strong> XTable is a tool you invoke, on a schedule or after an ingest job. It does not sit in the query path, and it is not a new storage format to adopt.</li>
+</ul>
+
+<h2 id="from-onetable-to-apache-xtable">From OneTable to Apache XTable</h2>
+
+<p>The project’s own blog archive carries launch coverage from November 2023 under
+the name OneTable, and it now lives at the Apache Software Foundation as Apache
+XTable (incubating). Older posts and slides describe the same hub-and-spoke
+design under the old name. Treat any configuration key or flag you find in
+material from before the rename as unconfirmed, and check it against the
+documentation for the release you run, because the config schema is not
+guaranteed to match.</p>
+
+<h2 id="which-formats-convert-to-which">Which formats convert to which?</h2>
+
+<p>The answer is in one file in the repository, <code class="language-plaintext highlighter-rouge">xtable-conversion-defaults.yaml</code>,
+which maps each format name to the provider classes that can read and write it:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Format</th>
+      <th style="text-align: left">Can be a source</th>
+      <th style="text-align: left">Can be a target</th>
+      <th style="text-align: left">In the defaults file</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Hudi</td>
+      <td style="text-align: left">Yes</td>
+      <td style="text-align: left">Yes</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">HudiConversionSourceProvider</code>, <code class="language-plaintext highlighter-rouge">HudiConversionTarget</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Iceberg</td>
+      <td style="text-align: left">Yes</td>
+      <td style="text-align: left">Yes</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">IcebergConversionSourceProvider</code>, <code class="language-plaintext highlighter-rouge">IcebergConversionTarget</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Delta</td>
+      <td style="text-align: left">Yes</td>
+      <td style="text-align: left">Yes</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">DeltaConversionSourceProvider</code>, <code class="language-plaintext highlighter-rouge">DeltaConversionTarget</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Paimon</td>
+      <td style="text-align: left">Yes</td>
+      <td style="text-align: left">No</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PaimonConversionSourceProvider</code> only</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Parquet</td>
+      <td style="text-align: left">Yes, with configuration</td>
+      <td style="text-align: left">No</td>
+      <td style="text-align: left">Not listed</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="/assets/images/xtable-cheat-sheet/format_matrix.png" alt="Sources Hudi, Iceberg, Delta, Paimon and Parquet go through XTable to the targets Hudi, Iceberg and Delta, with notes on Paimon, Parquet and Delta Kernel" loading="lazy" /></p>
+
+<p>Two entries behave differently from the first three. A Paimon primary-key table
+converts only its compacted files, so a fresh table can sync with a success line
+and zero rows. Parquet is rejected by <code class="language-plaintext highlighter-rouge">RunSync</code> unless a converters config names
+its provider. Both, and the Delta Kernel provider, are covered in
+<a href="/ApacheXTableDeltaPaimonParquetSources/">Apache XTable with Delta, Paimon and Parquet sources</a>.</p>
+
+<h2 id="where-does-the-converted-metadata-land">Where does the converted metadata land?</h2>
+
+<p>In the place each format expects, inside the table directory. Nothing moves.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>s3a://lakehouse-prod/warehouse/trips/
+├── city_id=sf/
+│   └── 8f3a1c92-...-0_0-24-1893_20260916090000123.parquet
+├── city_id=nyc/
+│   └── b2e7d410-...-0_0-25-1894_20260916090000123.parquet
+├── .hoodie/          &lt;- the source, written by your Hudi pipeline
+├── metadata/         &lt;- written by XTable, Iceberg reads this
+└── _delta_log/       &lt;- written by XTable, Delta reads this
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Format</th>
+      <th style="text-align: left">Metadata directory</th>
+      <th style="text-align: left">What is inside</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Hudi</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">.hoodie/</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">hoodie.properties</code> and, on Hudi 1.x tables, the instant files under <code class="language-plaintext highlighter-rouge">timeline/</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Iceberg</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">metadata/</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">v&lt;N&gt;.metadata.json</code>, <code class="language-plaintext highlighter-rouge">version-hint.text</code>, manifest lists, manifests</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Delta</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">_delta_log/</code></td>
+      <td style="text-align: left">Numbered JSON commits and checkpoints</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The practical consequence is that a table which has been converted looks, to any
+engine you point at it, like a native table of that format. There is no shim to
+install on the read side and no XTable process running when the query runs.</p>
+
+<p><strong>When the data is not directly under the base path,</strong> as with an Iceberg table
+from a Hadoop catalog, set <code class="language-plaintext highlighter-rouge">tableDataPath</code>. Without it the Hudi copy records
+partition values as <code class="language-plaintext highlighter-rouge">data/city_id=nyc</code>. The details, and where each target
+writes, are in <a href="/ApacheXTableIcebergSource/">Apache Iceberg as an XTable source</a>.</p>
+
+<h2 id="architecture-source-model-controller-and-target">Architecture: source, model, controller and target</h2>
+
+<p>XTable’s design is a hub and spoke, and the hub is what makes it N formats
+rather than N times N converters.</p>
+
+<p><img src="/assets/images/xtable-cheat-sheet/hub_and_spoke.png" alt="XTable hub and spoke: a source reader, a format-neutral internal model, a controller and a target writer, with the interface each one implements" loading="lazy" /></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Piece</th>
+      <th style="text-align: left">Interface</th>
+      <th style="text-align: left">Responsibility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Source</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">org.apache.xtable.spi.extractor.ConversionSource</code></td>
+      <td style="text-align: left">Read the source table’s schema, partitioning and commit history into the internal model</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Model</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">org.apache.xtable.model.InternalTable</code>, <code class="language-plaintext highlighter-rouge">InternalSchema</code></td>
+      <td style="text-align: left">Describe a table without reference to any format</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Controller</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">org.apache.xtable.conversion.ConversionController</code></td>
+      <td style="text-align: left">Decide the sync mode per target, drive the conversion, commit each target</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Target</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">org.apache.xtable.spi.sync.ConversionTarget</code></td>
+      <td style="text-align: left">Write the model out as that format’s metadata</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Adding a format means writing one source or one target against the model, not a
+converter for every other format. That is why Paimon arriving in 0.4.0 made it
+readable as three formats at once rather than as one.</p>
+
+<h2 id="what-ships-in-050">What ships in 0.5.0?</h2>
+
+<p>XTable does the conversion using its own bundled copies of the format libraries,
+so these versions are the compatibility contract for your source table. The
+table shows what XTable is built against, read from the root <code class="language-plaintext highlighter-rouge">pom.xml</code> at the
+<code class="language-plaintext highlighter-rouge">0.5.0-incubating</code> tag. It is not the Spark you run your
+own jobs on: the worked examples in this series write and read tables on Spark 3.5.9.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">XTable build dependency</th>
+      <th style="text-align: left">Version in 0.5.0</th>
+      <th style="text-align: left">Version in 0.4.0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Apache Hudi</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.2.1</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">0.14.0</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Apache Iceberg</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.9.2</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.9.2</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Delta Lake</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">2.4.0</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">2.4.0</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Delta Kernel</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">4.0.0</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">4.0.0</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Apache Paimon</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.3.1</code></td>
+      <td style="text-align: left">not listed</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Apache Spark</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">3.4.2</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">3.4.2</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Apache Avro</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.12.0</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.12.0</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Apache Parquet</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.15.2</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.15.2</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Scala</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">2.12.20</code>, with a <code class="language-plaintext highlighter-rouge">2.13.15</code> profile</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">2.12.20</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The Hudi row is the one that changes behaviour. XTable reads Hudi table versions
+6, 8 and 9, and writes version 6 by default, or 9 when
+<code class="language-plaintext highlighter-rouge">xtable.hudi.target.table_version</code> is set. The table versions, the three Hudi
+target properties and the reader requirements are in
+<a href="/ApacheXTableHudiSource/">Apache Hudi as an XTable source</a>.</p>
+
+<p>What is new in this release:</p>
+
+<ul>
+  <li><strong>Hudi 1.x,</strong> with table version 9 in the Hudi source and, on request, the Hudi target.</li>
+  <li><strong>A much smaller bundled jar.</strong> <code class="language-plaintext highlighter-rouge">xtable-utilities</code> was 1,111,900,566 bytes at 0.4.0 and 375,311,682 bytes in the build used here. The release notes quote 423 MB, so expect a figure in that region.</li>
+  <li><strong>The root build now includes the CLI,</strong> so one <code class="language-plaintext highlighter-rouge">./mvnw clean package</code> produces it.</li>
+  <li><strong>A Hudi-backed secondary index</strong> for Iceberg point lookups, in <a href="/ApacheXTableIcebergSource/">Apache Iceberg as an XTable source</a>.</li>
+  <li><strong>Iceberg as a pluggable table format for Hudi writers,</strong> in <a href="/ApacheHudiIcebergPluggableTableFormat/">One Hudi write, two table formats</a>.</li>
+  <li><strong>Delta and Parquet source fixes,</strong> and a smaller Hive Metastore module that now needs its classes added by hand for catalog sync.</li>
+</ul>
+
+<h2 id="how-do-i-build-it">How do I build it?</h2>
+
+<p>There is no published <code class="language-plaintext highlighter-rouge">xtable-utilities</code> artifact on Maven Central, so the CLI
+is something you build. The README asks for Java 11. The build here ran on
+Java 17 with <code class="language-plaintext highlighter-rouge">-DskipTests</code>, which also builds <code class="language-plaintext highlighter-rouge">xtable-service</code>, the one module
+the release notes say needs 17. The Spark tests inside <code class="language-plaintext highlighter-rouge">xtable-core</code> are the
+part that wants Java 11, or extra <code class="language-plaintext highlighter-rouge">--add-opens</code> flags on 17.</p>
+
+<p>Clone the release tag, not the default branch, which carries the next
+development version. Unlike 0.4.0, <code class="language-plaintext highlighter-rouge">xtable-utilities</code> is now in the root pom, so
+no second build command is needed:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone <span class="nt">--branch</span> 0.5.0-incubating https://github.com/apache/incubator-xtable.git
+<span class="nb">cd </span>incubator-xtable
+<span class="nb">export </span><span class="nv">MAVEN_OPTS</span><span class="o">=</span><span class="s2">"-Xmx4g"</span>
+./mvnw clean package <span class="nt">-DskipTests</span> <span class="nt">-Dmaven</span>.build.cache.enabled<span class="o">=</span><span class="nb">false</span>
+</code></pre></div></div>
+
+<p>With 4 GB of Maven heap the build finished. The 0.4.0 build of the same jar ran
+out of memory at 1.2 GB, so give Maven room rather than trusting a jar from a
+failed build.</p>
+
+<p>The shaded artifact carries the <code class="language-plaintext highlighter-rouge">bundled</code> classifier, so glob for it rather than
+typing a version that will be stale next release:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">XTABLE_JAR</span><span class="o">=</span><span class="si">$(</span><span class="nb">ls </span>xtable-utilities/target/xtable-utilities_<span class="k">*</span><span class="nt">-bundled</span>.jar<span class="si">)</span>
+java <span class="nt">-jar</span> <span class="s2">"</span><span class="nv">$XTABLE_JAR</span><span class="s2">"</span> <span class="nt">--help</span>
+</code></pre></div></div>
+
+<p>On Java 11 that prints the seven options in the flag table below. If you are
+embedding XTable in your own job instead of shelling out to the CLI, these are
+on Maven Central at <code class="language-plaintext highlighter-rouge">0.5.0-incubating</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Artifact</th>
+      <th style="text-align: left">Published</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">xtable-core_2.12</code>, <code class="language-plaintext highlighter-rouge">xtable-api</code></td>
+      <td style="text-align: left">Yes</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">xtable-spark-runtime_2.12</code></td>
+      <td style="text-align: left">Yes, 4,573,834 bytes</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">xtable-service</code></td>
+      <td style="text-align: left">Yes</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">xtable-aws</code>, <code class="language-plaintext highlighter-rouge">xtable-hive-metastore</code></td>
+      <td style="text-align: left">Yes</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">xtable-hudi-support-extensions_2.12</code>, <code class="language-plaintext highlighter-rouge">xtable-hudi-support-utils</code></td>
+      <td style="text-align: left">Yes</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">xtable-utilities_2.12</code>, <code class="language-plaintext highlighter-rouge">xtable-spark-extensions_2.12</code></td>
+      <td style="text-align: left">No (the extensions ship inside the Spark runtime jar)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Any <code class="language-plaintext highlighter-rouge">_2.13</code> artifact</td>
+      <td style="text-align: left">No</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;dependency&gt;</span>
+  <span class="nt">&lt;groupId&gt;</span>org.apache.xtable<span class="nt">&lt;/groupId&gt;</span>
+  <span class="nt">&lt;artifactId&gt;</span>xtable-core_2.12<span class="nt">&lt;/artifactId&gt;</span>
+  <span class="nt">&lt;version&gt;</span>0.5.0-incubating<span class="nt">&lt;/version&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</code></pre></div></div>
+
+<h3 id="verify-the-release-before-you-build-it">Verify the release before you build it</h3>
+
+<p>Apache publishes the source release with a signature and a checksum. The
+downloads directory holds <code class="language-plaintext highlighter-rouge">apache-xtable-0.5.0-incubating.src.tgz</code>, a <code class="language-plaintext highlighter-rouge">.asc</code>
+signature and a <code class="language-plaintext highlighter-rouge">.sha512</code> file. Import the project’s <code class="language-plaintext highlighter-rouge">KEYS</code> file from the same
+directory, then check both before building:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">BASE</span><span class="o">=</span>https://downloads.apache.org/incubator/xtable/0.5.0-incubating
+curl <span class="nt">-O</span> <span class="nv">$BASE</span>/apache-xtable-0.5.0-incubating.src.tgz
+curl <span class="nt">-O</span> <span class="nv">$BASE</span>/apache-xtable-0.5.0-incubating.src.tgz.asc
+curl <span class="nt">-O</span> <span class="nv">$BASE</span>/apache-xtable-0.5.0-incubating.src.tgz.sha512
+curl <span class="nt">-O</span> https://downloads.apache.org/incubator/xtable/KEYS <span class="o">&amp;&amp;</span> gpg <span class="nt">--import</span> KEYS
+gpg <span class="nt">--verify</span> apache-xtable-0.5.0-incubating.src.tgz.asc apache-xtable-0.5.0-incubating.src.tgz
+shasum <span class="nt">-a</span> 512 <span class="nt">-c</span> apache-xtable-0.5.0-incubating.src.tgz.sha512
+</code></pre></div></div>
+
+<p>Only the newest release stays on <code class="language-plaintext highlighter-rouge">downloads.apache.org</code>; older ones move to
+<code class="language-plaintext highlighter-rouge">archive.apache.org</code>. Building from the git tag, as above, gives the same
+sources.</p>
+
+<h2 id="every-runsync-flag">Every RunSync flag</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>java <span class="nt">-jar</span> <span class="s2">"</span><span class="nv">$XTABLE_JAR</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">--datasetConfig</span> trips_sync.yaml <span class="se">\</span>
+  <span class="nt">--hadoopConfig</span> core-site.xml <span class="se">\</span>
+  <span class="nt">--convertersConfig</span> my_converters.yaml <span class="se">\</span>
+  <span class="nt">--icebergCatalogConfig</span> iceberg_catalog.yaml <span class="se">\</span>
+  <span class="nt">--continuousMode</span> <span class="se">\</span>
+  <span class="nt">--continuousModeInterval</span> 60
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Flag</th>
+      <th style="text-align: left">Short</th>
+      <th style="text-align: left">Required</th>
+      <th style="text-align: left">What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">--datasetConfig</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">-d</code></td>
+      <td style="text-align: left">Yes</td>
+      <td style="text-align: left">The YAML describing source format, targets and datasets</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">--hadoopConfig</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">-p</code></td>
+      <td style="text-align: left">No</td>
+      <td style="text-align: left">Hadoop XML with filesystem credentials, layered over the bundled defaults</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">--convertersConfig</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">-c</code></td>
+      <td style="text-align: left">No</td>
+      <td style="text-align: left">Override the provider classes per format. This is how you reach Parquet or the Delta Kernel provider</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">--icebergCatalogConfig</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">-i</code></td>
+      <td style="text-align: left">No</td>
+      <td style="text-align: left">Iceberg catalog configuration, used for any Iceberg source or target</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">--continuousMode</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">-m</code></td>
+      <td style="text-align: left">No</td>
+      <td style="text-align: left">Run on a loop instead of once, reloading the config file each pass</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">--continuousModeInterval</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">-t</code></td>
+      <td style="text-align: left">No</td>
+      <td style="text-align: left">Loop interval in seconds. Defaults to 5</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">--help</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">-h</code></td>
+      <td style="text-align: left">No</td>
+      <td style="text-align: left">Print the usage</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">--continuousMode</code> re-reads the dataset config on every pass, so you add or remove tables by editing a file rather
+than by restarting the job. Started with one table and an 8 second interval, a
+second table added to the file after 40 seconds began syncing on the next pass,
+without a restart. That makes it a small service instead of a cron entry.</p>
+
+<p><img src="/assets/images/xtable-runsync/runsync_flow.png" alt="RunSync reads its configs, builds the source provider, runs the controller once per dataset, catches and logs failures and exits 0 unless a config file cannot be read" loading="lazy" /></p>
+
+<p><strong><code class="language-plaintext highlighter-rouge">--hadoopConfig</code> has a trap on S3.</strong> The bundled defaults set
+<code class="language-plaintext highlighter-rouge">fs.s3a.aws.credentials.provider</code> to the AWS SDK’s <code class="language-plaintext highlighter-rouge">DefaultCredentialsProvider</code>,
+which looks at environment variables, system properties and profiles. Put an
+access key and secret key in your XML and they are ignored, and the sync fails
+with <code class="language-plaintext highlighter-rouge">NoAuthWithAWSException: No AWS Credentials provided by
+DefaultCredentialsProvider</code>. Override the provider in the same file:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;configuration&gt;</span>
+  <span class="nt">&lt;property&gt;&lt;name&gt;</span>fs.s3a.endpoint<span class="nt">&lt;/name&gt;&lt;value&gt;</span>http://minio:9000<span class="nt">&lt;/value&gt;&lt;/property&gt;</span>
+  <span class="nt">&lt;property&gt;&lt;name&gt;</span>fs.s3a.path.style.access<span class="nt">&lt;/name&gt;&lt;value&gt;</span>true<span class="nt">&lt;/value&gt;&lt;/property&gt;</span>
+  <span class="nt">&lt;property&gt;&lt;name&gt;</span>fs.s3a.access.key<span class="nt">&lt;/name&gt;&lt;value&gt;</span>ACCESS_KEY<span class="nt">&lt;/value&gt;&lt;/property&gt;</span>
+  <span class="nt">&lt;property&gt;&lt;name&gt;</span>fs.s3a.secret.key<span class="nt">&lt;/name&gt;&lt;value&gt;</span>SECRET_KEY<span class="nt">&lt;/value&gt;&lt;/property&gt;</span>
+  <span class="nt">&lt;property&gt;&lt;name&gt;</span>fs.s3a.aws.credentials.provider<span class="nt">&lt;/name&gt;</span>
+            <span class="nt">&lt;value&gt;</span>org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider<span class="nt">&lt;/value&gt;&lt;/property&gt;</span>
+<span class="nt">&lt;/configuration&gt;</span>
+</code></pre></div></div>
+
+<p>On AWS itself, leave the defaults alone and let the instance role supply the credentials.</p>
+
+<p><strong><code class="language-plaintext highlighter-rouge">--icebergCatalogConfig</code></strong> takes a YAML file with three keys. With it, an
+Iceberg source is found through the catalog instead of by path. A Hadoop
+catalog is enough for a test:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">catalogImpl</span><span class="pi">:</span> <span class="s">org.apache.iceberg.hadoop.HadoopCatalog</span>
+<span class="na">catalogName</span><span class="pi">:</span> <span class="s">local</span>
+<span class="na">catalogOptions</span><span class="pi">:</span>
+  <span class="na">warehouse</span><span class="pi">:</span> <span class="s">file:///warehouse</span>
+</code></pre></div></div>
+
+<p>And the dataset config has more fields than most examples show:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Field</th>
+      <th style="text-align: left">Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">tableBasePath</code></td>
+      <td style="text-align: left">The table root, where metadata is read and written</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">tableDataPath</code></td>
+      <td style="text-align: left">The data location, when it differs from the base path</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">tableName</code></td>
+      <td style="text-align: left">The name given to the converted table</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">partitionSpec</code></td>
+      <td style="text-align: left">Required only when the source is partitioned, for example <code class="language-plaintext highlighter-rouge">city_id:VALUE</code> or <code class="language-plaintext highlighter-rouge">time_millis:DAY:yyyy-MM-dd,type:VALUE</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">namespace</code></td>
+      <td style="text-align: left">The namespace to place the table in</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">targetProperties</code></td>
+      <td style="text-align: left">Settings per target format, keyed by format name, such as the Hudi secondary index</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="full-and-incremental-sync">Full and incremental sync</h2>
+
+<p><code class="language-plaintext highlighter-rouge">RunSync</code> always asks for an incremental sync. There is no flag to request a full
+one. The controller decides per target: when the target has no record of an
+earlier sync, or an incremental pass is not safe, it falls back to a snapshot
+sync and logs <code class="language-plaintext highlighter-rouge">No previous InternalTable sync for target. Falling back to
+snapshot sync.</code></p>
+
+<p><img src="/assets/images/xtable-internals/mode_decision.png" alt="The decision for one target: whether the target says incremental is safe, whether it has a sync record, and whether the source is safe from the earliest pending instant, with any no leading to a snapshot sync" loading="lazy" /></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left"> </th>
+      <th style="text-align: left">Full (snapshot) sync</th>
+      <th style="text-align: left">Incremental sync</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">When</td>
+      <td style="text-align: left">First run, a target with no sync record, or when an incremental pass is unsafe</td>
+      <td style="text-align: left">Every later run</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Reads</td>
+      <td style="text-align: left">The source’s current state, enough to rebuild the table</td>
+      <td style="text-align: left">Source commits after the last synced one</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Cost</td>
+      <td style="text-align: left">Grows with the metadata size, not the data size</td>
+      <td style="text-align: left">Grows with the commits since the last run</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The record lives in the target, not in a separate state directory. Each target’s
+metadata carries an <code class="language-plaintext highlighter-rouge">XTABLE_METADATA</code> entry holding the last synced instant, the
+instants still to consider next time, the source format and the source
+identifier. That has three consequences:</p>
+
+<ul>
+  <li><strong>Back up the table directory.</strong> The sync state travels with the target metadata, so there is no second thing to save.</li>
+  <li><strong>Removing a target’s metadata forces a full pass.</strong> The next run finds no record and takes the snapshot path. That is untested against a target that engines are still reading, so do it only on a copy.</li>
+  <li><strong>A source rewrite can force a full pass.</strong> The incremental sync post lists, per format, when the controller decides an incremental pass is not safe.</li>
+</ul>
+
+<p>The <a href="/ApacheXTableIncrementalSync/">incremental sync post</a> goes through the decision for each source format.</p>
+
+<h2 id="trying-it-without-installing-anything">Trying it without installing anything</h2>
+
+<p>The repository ships a Docker demo with Spark on Jupyter, a Hive Metastore, Trino
+and Presto already wired together. It was not run for this page, and it uses the
+Spark version XTable builds against rather than the 3.5.9 used in the Hudi post:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/apache/incubator-xtable.git
+<span class="nb">cd </span>incubator-xtable/demo
+./start_demo.sh
+</code></pre></div></div>
+
+<h2 id="troubleshooting-symptom-cause-fix">Troubleshooting: symptom, cause, fix</h2>
+
+<p>The rows are failures met on 0.5.0, apart from the <code class="language-plaintext highlighter-rouge">0.4.0</code> jar row, which comes from the
+upstream docs.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Symptom</th>
+      <th style="text-align: left">Cause</th>
+      <th style="text-align: left">Fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Source format PARQUET is not supported. Known source and target formats are [HUDI, DELTA, ICEBERG, PAIMON]</code></td>
+      <td style="text-align: left">Parquet is not in the defaults file</td>
+      <td style="text-align: left">Pass <code class="language-plaintext highlighter-rouge">--convertersConfig</code> naming <code class="language-plaintext highlighter-rouge">ParquetConversionSourceProvider</code>, or use the Spark runtime</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Paimon sync succeeds, target has 0 rows</td>
+      <td style="text-align: left">Primary-key table with everything at level 0</td>
+      <td style="text-align: left">Compact first, then sync again</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NoAuthWithAWSException: No AWS Credentials provided by DefaultCredentialsProvider</code></td>
+      <td style="text-align: left">Keys in <code class="language-plaintext highlighter-rouge">--hadoopConfig</code> ignored by the bundled provider default</td>
+      <td style="text-align: left">Set <code class="language-plaintext highlighter-rouge">fs.s3a.aws.credentials.provider</code> to <code class="language-plaintext highlighter-rouge">SimpleAWSCredentialsProvider</code> in the same file</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NoSuchTableException: Table does not exist at location</code> on an Iceberg source</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">tableBasePath</code> is not the table directory</td>
+      <td style="text-align: left">Point at the directory that holds <code class="language-plaintext highlighter-rouge">metadata/</code>, and add <code class="language-plaintext highlighter-rouge">tableDataPath</code> if data sits in <code class="language-plaintext highlighter-rouge">data/</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hudi partition values read <code class="language-plaintext highlighter-rouge">data/city_id=nyc</code></td>
+      <td style="text-align: left">Data path not set for a table whose files live under <code class="language-plaintext highlighter-rouge">data/</code></td>
+      <td style="text-align: left">Add <code class="language-plaintext highlighter-rouge">tableDataPath</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NoClassDefFoundError: io/delta/kernel/engine/Engine</code></td>
+      <td style="text-align: left">Delta Kernel jars missing from the Spark classpath</td>
+      <td style="text-align: left">Add <code class="language-plaintext highlighter-rouge">delta-kernel-api</code> and <code class="language-plaintext highlighter-rouge">delta-kernel-defaults</code> 4.0.0</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Schema evolution on an existing Delta table is not supported by DeltaKernelConversionTarget</code></td>
+      <td style="text-align: left">The Kernel Delta target, chosen by the Spark runtime on newer Spark, cannot evolve a schema</td>
+      <td style="text-align: left">Set <code class="language-plaintext highlighter-rouge">xtable.delta.target.use_kernel=false</code>, or sync with <code class="language-plaintext highlighter-rouge">RunSync</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Unsupported Delta writer feature: ... "[generatedColumns]"</code></td>
+      <td style="text-align: left">A time or bucket partition and the Kernel Delta target</td>
+      <td style="text-align: left">Use <code class="language-plaintext highlighter-rouge">RunSync</code>’s default Delta target</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NoSuchMethodError: DeltaLog.ensureLogDirectoryExist()</code></td>
+      <td style="text-align: left">Session’s <code class="language-plaintext highlighter-rouge">delta-spark</code> 3.3.2 met the older Delta writer</td>
+      <td style="text-align: left">Set <code class="language-plaintext highlighter-rouge">useDeltaKernel(true)</code> or <code class="language-plaintext highlighter-rouge">--usedeltakernel</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NoClassDefFoundError: org/apache/hudi/client/common/HoodieSparkEngineContext</code></td>
+      <td style="text-align: left">Building a secondary index with <code class="language-plaintext highlighter-rouge">java -jar</code> and no Hudi Spark bundle</td>
+      <td style="text-align: left">Use <code class="language-plaintext highlighter-rouge">XTableSparkSync</code>, or put the Hudi Spark bundle on the <code class="language-plaintext highlighter-rouge">RunSync</code> classpath</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NoClassDefFoundError: org/apache/hudi/client/common/HoodieJavaEngineContext</code></td>
+      <td style="text-align: left">Hudi target in the Spark runtime, no Hudi Java client</td>
+      <td style="text-align: left">Add <code class="language-plaintext highlighter-rouge">hudi-java-client</code> 1.2.1, or set <code class="language-plaintext highlighter-rouge">xtable.hudi.target.execution.engine: spark</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NoSuchMethodError</code> on a Hudi source with the 0.4.0 Spark runtime jar</td>
+      <td style="text-align: left">The 0.4.0 jar does not work with Hudi 0.15 or later</td>
+      <td style="text-align: left">Use the 0.5.0 jar with the Hudi 1.2.x bundle</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NoClassDefFoundError: org/apache/hadoop/hive/metastore/api/NoSuchObjectException</code></td>
+      <td style="text-align: left">Hive classes not in the 0.5.0 bundle</td>
+      <td style="text-align: left">Add the Hive jars described in <a href="/ApacheXTableProductionArchitecture/">Running Apache XTable in production</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">UnsupportedClassVersionError ... class file version 61.0</code> reading Iceberg</td>
+      <td style="text-align: left">Iceberg 1.11 or later on Java 11</td>
+      <td style="text-align: left">Run the reader on Java 17</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">REST call fails with <code class="language-plaintext highlighter-rouge">basePath is marked non-null but is null</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">source-data-path</code> missing from the request</td>
+      <td style="text-align: left">Send it, even when it equals the table path</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Converted table is older than the Hudi table</td>
+      <td style="text-align: left">Merge-on-Read log files not compacted</td>
+      <td style="text-align: left">Compact, or compare with <code class="language-plaintext highlighter-rouge">read_optimized</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NotFoundException: File does not exist</code> reading a converted table</td>
+      <td style="text-align: left">The source cleaner deleted files the target still listed</td>
+      <td style="text-align: left">Sync again, and keep the sync interval under the cleaner window</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Incremental sync is not safe from instant ... Falling back to snapshot sync</code></td>
+      <td style="text-align: left">The last synced position is no longer valid, for example after a clean</td>
+      <td style="text-align: left">Nothing to fix. Expect a full pass and check how long it took</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">IndexedColumnRenamedException</code> on a filter</td>
+      <td style="text-align: left">The indexed column’s name now belongs to another field</td>
+      <td style="text-align: left">Rebuild the index after the next commit, or disable pruning for the session</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>When a row does not match, read the controller log first. It names the format
+that failed, and a run can succeed for one target and fail for another.</p>
+
+<h2 id="questions-that-come-up">Questions that come up</h2>
+
+<p><strong>Does XTable copy Parquet files?</strong> No. It reads table metadata and writes new metadata beside the old. It never rewrites a data file or reads rows. It reads a Parquet footer for a Parquet source, or when a Hudi source has no usable column statistics for a file, and a secondary index build reads every data file.</p>
+
+<p><strong>Can two formats write to the same table at once?</strong> No. Treat one format as the writer and the others as read-only projections, because two writers committing through different metadata trees have no shared concurrency control.</p>
+
+<p><strong>Does it need Spark?</strong> The <code class="language-plaintext highlighter-rouge">RunSync</code> CLI runs without a Spark cluster. A secondary index build needs Hudi’s Spark classes, and the Spark runtime jar exists for syncing inside a Spark job.</p>
+
+<p><strong>What is the difference between <code class="language-plaintext highlighter-rouge">RunSync</code> and <code class="language-plaintext highlighter-rouge">RunCatalogSync</code>?</strong> <code class="language-plaintext highlighter-rouge">RunSync</code> writes table metadata for the target formats. <code class="language-plaintext highlighter-rouge">RunCatalogSync</code> registers the converted tables in a catalog such as Hive Metastore or AWS Glue.</p>
+
+<p><strong>Does XTable run continuously?</strong> By default it runs once. <code class="language-plaintext highlighter-rouge">--continuousMode</code> loops it on an interval, and neither mode sits in the query path.</p>
+
+<p><strong>Can XTable merge two source formats into one target?</strong> No. A dataset names one source format.</p>
+
+<p><strong>Does it need write access to the table?</strong> Yes, to the table path, because the metadata directories are written there. It does not rewrite the data files.</p>
+
+<p><strong>How strong is the consistency?</strong> As of the last successful sync. A reader of the target never sees the source’s live head.</p>
+
+<h2 id="where-each-topic-lives">Where each topic lives</h2>
+
+<p>This page is the quick reference. The long walkthroughs are in their own posts, in
+the order a reader usually needs them:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">If you need</th>
+      <th style="text-align: left">Read</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">What XTable is, and how it is built</td>
+      <td style="text-align: left"><a href="/ApacheXTableArchitecture/">Apache XTable explained: architecture and interoperability</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Choosing between XTable, UniForm, migration and the pluggable format</td>
+      <td style="text-align: left"><a href="/ApacheXTableArchitecture/#choosing">Apache XTable architecture: how to choose</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">A first sync in 15 minutes</td>
+      <td style="text-align: left"><a href="/ApacheXTableFirstSync/">Your first Apache XTable sync in 15 minutes</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">How a sync decides and runs</td>
+      <td style="text-align: left"><a href="/ApacheXTableTableFormatSyncInternals/">How XTable converts metadata: TableFormatSync internals</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Which types, partitions and features convert</td>
+      <td style="text-align: left"><a href="/ApacheXTableFormatCompatibility/">What translates and what doesn’t</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Every RunSync option, the dataset config and exit codes</td>
+      <td style="text-align: left"><a href="/ApacheXTableRunSyncGuide/">Apache XTable RunSync: configuration, CLI and exit codes</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Running inside Spark, the CLI and the API</td>
+      <td style="text-align: left"><a href="/ApacheXTableSparkRuntime/">Apache XTable Spark runtime: CLI, API and failure handling</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Registering tables in Hive Metastore or Glue</td>
+      <td style="text-align: left"><a href="/ApacheXTableCatalogSync/">Apache XTable CatalogSync</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Hudi as the source: versions, Merge-on-Read, the cleaner</td>
+      <td style="text-align: left"><a href="/ApacheXTableHudiSource/">Apache Hudi as an XTable source</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Iceberg as the source: data paths</td>
+      <td style="text-align: left"><a href="/ApacheXTableIcebergSource/">Apache Iceberg as an XTable source</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Delta, Paimon and Parquet as sources</td>
+      <td style="text-align: left"><a href="/ApacheXTableDeltaPaimonParquetSources/">Apache XTable with Delta, Paimon and Parquet sources</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Writing Iceberg metadata from the Hudi writer</td>
+      <td style="text-align: left"><a href="/ApacheHudiIcebergPluggableTableFormat/">One Hudi write, two table formats</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">The secondary index for Iceberg</td>
+      <td style="text-align: left"><a href="/ApacheXTableIcebergSecondaryIndex/">Apache XTable secondary index for Iceberg</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">How full and incremental passes are chosen, in depth</td>
+      <td style="text-align: left"><a href="/ApacheXTableIncrementalSync/">Apache XTable incremental sync</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Running it for a long time</td>
+      <td style="text-align: left"><a href="/ApacheXTableProductionArchitecture/">Apache XTable in production</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Errors, causes and fixes</td>
+      <td style="text-align: left"><a href="/ApacheXTableTroubleshootingGuide/">Apache XTable troubleshooting playbook</a></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Adding a source, a target or a catalog client</td>
+      <td style="text-align: left"><a href="/ApacheXTableContributing/">Contributing to Apache XTable</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<p>A table format is a description of a set of files, the files are ordinary Parquet,
+and nothing stops one set of files from carrying several descriptions at once.
+XTable writes the extra descriptions. What remains is deciding which format is
+the writer, how often to sync, and who checks the result, and the posts above
+take those one at a time.</p>
+
+<h2 id="references">References</h2>
+
+<ul>
+  <li><a href="https://xtable.apache.org/docs/how-to">Apache XTable documentation</a> for the quickstart and catalog guides</li>
+  <li><a href="https://github.com/apache/incubator-xtable/releases/tag/0.5.0-incubating">XTable 0.5.0 release notes</a> for the full change list behind this page</li>
+  <li><a href="https://xtable.apache.org/docs/how-to-spark-runtime">Run an XTable sync on Apache Spark</a> for the runtime jar and <code class="language-plaintext highlighter-rouge">XTableSparkSync</code></li>
+  <li><a href="https://xtable.apache.org/docs/how-to-index">Secondary index for Iceberg tables</a> for the index, with the jar choice for each deployment</li>
+  <li><a href="https://xtable.apache.org/docs/features-and-limitations">Features and limitations</a> for Hudi table versions and the target properties</li>
+  <li><a href="https://github.com/apache/incubator-xtable/blob/main/xtable-utilities/src/main/resources/xtable-conversion-defaults.yaml"><code class="language-plaintext highlighter-rouge">xtable-conversion-defaults.yaml</code></a>, the authoritative source and target matrix</li>
+  <li><a href="https://github.com/apache/incubator-xtable/blob/main/xtable-utilities/src/main/java/org/apache/xtable/utilities/RunSync.java"><code class="language-plaintext highlighter-rouge">RunSync.java</code></a> for every flag and config field</li>
+  <li><a href="/ApacheXTableIncrementalSync/">Apache XTable incremental sync</a> for how the sync mode is chosen</li>
+</ul>
+
+<h2 id="trademarks">Trademarks</h2>
+
+<p>Apache XTable (incubating), Apache Hudi, Apache Iceberg, Apache Paimon, Apache
+Parquet, Apache Spark, Apache Flink, Apache Avro, Apache Hive and Apache are
+either registered trademarks or trademarks of The Apache Software Foundation in
+the United States and other countries. Delta Lake is a trademark of the Linux
+Foundation. All other marks are the property of their respective owners.</p>
+
+    </div>
+    <section class="related" id="similar_posts">
+      <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg>Related reading</h2>
+      <div class="related__grid"><a class="card card--mini" href="/ApacheXTableContributing/">
+          <span class="card--mini__date">Dec 4, 2026</span>
+          <span class="card--mini__title">Contributing to Apache XTable: sources, targets and catalogs</span>
+        </a><a class="card card--mini" href="/ApacheXTableTroubleshootingGuide/">
+          <span class="card--mini__date">Dec 4, 2026</span>
+          <span class="card--mini__title">Apache XTable troubleshooting: errors, causes and fixes</span>
+        </a><a class="card card--mini" href="/ApacheXTableProductionArchitecture/">
+          <span class="card--mini__date">Dec 4, 2026</span>
+          <span class="card--mini__title">Apache XTable in production: failure signals, retention, security</span>
+        </a><a class="card card--mini" href="/ApacheXTableIcebergSecondaryIndex/">
+          <span class="card--mini__date">Dec 4, 2026</span>
+          <span class="card--mini__title">Apache XTable secondary index: faster Iceberg point lookups</span>
+        </a></div>
+    </section>
+
+    
+<nav class="post-nav" aria-label="Previous and next post">
+  <a class="post-nav__link post-nav__link--prev" href="/ApacheXTableDeltaPaimonParquetSources/" rel="prev">
+    <span class="post-nav__label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</span>
+    <span class="post-nav__title">Apache XTable: Delta, Paimon and Parquet sources and their traps</span>
+  </a>
+  <a class="post-nav__link post-nav__link--next" href="/ApacheXTableArchitecture/" rel="next">
+    <span class="post-nav__label">Next<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <span class="post-nav__title">Apache XTable Part 1: Overview and Architecture</span>
+  </a>
+</nav>
+
+    <section class="share">
+  <h2 class="share__title">Found this useful? Pass it on</h2>
+  <ul class="share__list">
+    <li>
+      <a class="share__link" target="_blank" rel="noopener"
+         href="https://twitter.com/intent/tweet?text=Apache%20XTable%20cheat%20sheet:%20one%20table,%20every%20format&url=https://rangareddy.github.io/ApacheXTableCheatSheet/&via=avula_ranga">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M17.4 3h3.3l-7.2 8.2L22 21h-6.2l-4.4-5.8L6.3 21H3l7.5-8.6L2.7 3H9l4.1 5.4Zm-1.1 16h1.8L7.2 4.8H5.3Z"/></svg><span>Share on X</span>
+      </a>
+    </li>
+    <li>
+      <a class="share__link" target="_blank" rel="noopener"
+         href="https://www.linkedin.com/sharing/share-offsite/?url=https://rangareddy.github.io/ApacheXTableCheatSheet/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.83v1.57h.05a4.2 4.2 0 0 1 3.78-2.07c4.04 0 4.79 2.66 4.79 6.11V21h-4v-5.06c0-1.5-.03-3.44-2.1-3.44-2.1 0-2.42 1.64-2.42 3.33V21h-3.93Z"/></svg><span>Share on LinkedIn</span>
+      </a>
+    </li>
+    <li>
+      <button class="share__link" type="button" id="copyLink" data-url="https://rangareddy.github.io/ApacheXTableCheatSheet/">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg><span class="copyLink__label">Copy link</span>
+      </button>
+    </li>
+  </ul>
+</section>
+
+    <section class="support">
+  <div class="support__body">
+    <h2>Found this useful?</h2>
+    <p>These posts and tools are free. If one saved you an afternoon, you can buy me a coffee.</p>
+  </div>
+  <a class="btn btn--primary" href="https://www.paypal.com/paypalme/rangareddyavula" target="_blank" rel="noopener">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7 3.1c0 5-7 9.4-7 9.4Z"/></svg>Buy me a coffee
+  </a>
+</section>
+
+    
+<section class="comments">
+  <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg>Comments</h2>
+  <p class="comments__note">Questions, corrections and reviews are welcome. Sign in with GitHub to post;
+    comments are stored in this site's public GitHub Discussions.</p>
+  <script src="https://giscus.app/client.js"
+          data-repo="rangareddy/rangareddy.github.io"
+          data-repo-id="R_kgDOUeUd0g"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOUeUd0s4DJeTX"
+          data-mapping="pathname"
+          data-strict="1"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="preferred_color_scheme"
+          data-lang="en"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async></script>
+  <noscript>Comments need JavaScript. You can also reply on
+    <a href="https://www.linkedin.com/in/rangareddy1988/">LinkedIn</a>.</noscript>
+</section>
+
+  </article>
+
+  <aside class="rail" aria-label="Sidebar">
+  <div class="rail__inner">
+    
+<section class="panel panel--toc" id="tocPanel" hidden>
+  <h2 class="panel__title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>On this page</h2>
+  <nav class="toc" id="toc"></nav>
+</section>
+<section class="panel panel--popular" id="popularPanel" hidden>
+  <h2 class="panel__title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>Most read</h2>
+  <ol class="rail-list rail-list--numbered" id="popularList">
+    <li data-views-for="/ApacheXTableContributing/" hidden>
+      <a href="/ApacheXTableContributing/">Apache XTable Contributing</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableTroubleshootingGuide/" hidden>
+      <a href="/ApacheXTableTroubleshootingGuide/">Apache XTable Troubleshooting</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableProductionArchitecture/" hidden>
+      <a href="/ApacheXTableProductionArchitecture/">Apache XTable In Production</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableIcebergSecondaryIndex/" hidden>
+      <a href="/ApacheXTableIcebergSecondaryIndex/">Apache XTable Secondary Index</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiIcebergPluggableTableFormat/" hidden>
+      <a href="/ApacheHudiIcebergPluggableTableFormat/">Apache Hudi Writes Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableCatalogSync/" hidden>
+      <a href="/ApacheXTableCatalogSync/">Apache XTable CatalogSync</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableSparkRuntime/" hidden>
+      <a href="/ApacheXTableSparkRuntime/">Apache XTable Spark Runtime</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableRunSyncGuide/" hidden>
+      <a href="/ApacheXTableRunSyncGuide/">Apache XTable RunSync Guide</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableFormatCompatibility/" hidden>
+      <a href="/ApacheXTableFormatCompatibility/">Apache XTable Compatibility</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableTableFormatSyncInternals/" hidden>
+      <a href="/ApacheXTableTableFormatSyncInternals/">Apache XTable Sync Internals</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableFirstSync/" hidden>
+      <a href="/ApacheXTableFirstSync/">Apache XTable First Sync</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableArchitecture/" hidden>
+      <a href="/ApacheXTableArchitecture/">Apache XTable Overview and Architecture</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableCheatSheet/" hidden>
+      <a href="/ApacheXTableCheatSheet/">Apache XTable Cheat Sheet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableDeltaPaimonParquetSources/" hidden>
+      <a href="/ApacheXTableDeltaPaimonParquetSources/">Apache XTable Other Sources</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableIcebergSource/" hidden>
+      <a href="/ApacheXTableIcebergSource/">Apache XTable Iceberg Source</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableHudiSource/" hidden>
+      <a href="/ApacheXTableHudiSource/">Apache XTable Hudi Source</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheXTableIncrementalSync/" hidden>
+      <a href="/ApacheXTableIncrementalSync/">Apache XTable Incremental Sync</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergInterviewQuestions/" hidden>
+      <a href="/ApacheIcebergInterviewQuestions/">Apache Iceberg Interview Questions</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark4FeaturesByRelease/" hidden>
+      <a href="/ApacheSpark4FeaturesByRelease/">Spark 4.x Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark43WhatsNew/" hidden>
+      <a href="/ApacheSpark43WhatsNew/">Spark 4.3 Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark42WhatsNew/" hidden>
+      <a href="/ApacheSpark42WhatsNew/">Spark 4.2 Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark41WhatsNew/" hidden>
+      <a href="/ApacheSpark41WhatsNew/">Spark 4.1 Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSpark40WhatsNew/" hidden>
+      <a href="/ApacheSpark40WhatsNew/">Spark 4.0 Features</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/GitHubRepoUrlTricks/" hidden>
+      <a href="/GitHubRepoUrlTricks/">GitHub URL Tricks</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/SystemDesignForDataEngineers/" hidden>
+      <a href="/SystemDesignForDataEngineers/">Data System Design</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/RemoteJobWebsites/" hidden>
+      <a href="/RemoteJobWebsites/">50 Job Websites</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/DataEngineerInterviewQuestionsByCompany/" hidden>
+      <a href="/DataEngineerInterviewQuestionsByCompany/">Top Data Engineer Interview Questions</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIceberg1120UpgradeGuide/" hidden>
+      <a href="/ApacheIceberg1120UpgradeGuide/">Apache Iceberg 1.12.0 Upgrade Guide</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/DataModelingForDataEngineers/" hidden>
+      <a href="/DataModelingForDataEngineers/">Data Modeling</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkOnKubernetes/" hidden>
+      <a href="/ApacheSparkOnKubernetes/">Spark on Kubernetes</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkArchitecture/" hidden>
+      <a href="/ApacheSparkArchitecture/">Apache Spark Architecture: From Action to Task Execution</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkCheatSheet/" hidden>
+      <a href="/ApacheSparkCheatSheet/">Apache Spark Cheat Sheet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/OpenTableFormats/" hidden>
+      <a href="/OpenTableFormats/">Hudi vs Iceberg vs Delta Lake</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/DatalakeDockerDemos/" hidden>
+      <a href="/DatalakeDockerDemos/">Datalake Docker Demos</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergWhyItExists/" hidden>
+      <a href="/ApacheIcebergWhyItExists/">Why Iceberg Exists</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiGuide/" hidden>
+      <a href="/ApacheHudiGuide/">Getting Started with Apache Hudi</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergLocalPlayground/" hidden>
+      <a href="/ApacheIcebergLocalPlayground/">Apache Iceberg Playground</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheParquetTools/" hidden>
+      <a href="/ApacheParquetTools/">Parquet Command Line Tools</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkSubmitFormatter/" hidden>
+      <a href="/ApacheSparkSubmitFormatter/">Spark Submit Formatter</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkConfigurationGenerator/" hidden>
+      <a href="/ApacheSparkConfigurationGenerator/">Spark Configuration Generator</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergThreeTierArchitecture/" hidden>
+      <a href="/ApacheIcebergThreeTierArchitecture/">Apache Iceberg Three Tiers</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergCheatSheet/" hidden>
+      <a href="/ApacheIcebergCheatSheet/">Apache Iceberg Cheat Sheet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkCatalystOptimizer/" hidden>
+      <a href="/ApacheSparkCatalystOptimizer/">Spark Catalyst Optimizer</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkAQE/" hidden>
+      <a href="/ApacheSparkAQE/">Spark Adaptive Query Execution</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkJoinsInDepth/" hidden>
+      <a href="/ApacheSparkJoinsInDepth/">Join Strategies in Apache Spark</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkMemoryManagement/" hidden>
+      <a href="/ApacheSparkMemoryManagement/">Spark Memory Management: Heap, Execution, Storage, and Container Sizing</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiArchitecture/" hidden>
+      <a href="/ApacheHudiArchitecture/">Inside Apache Hudi Architecture</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiIndexTypes/" hidden>
+      <a href="/ApacheHudiIndexTypes/">Hudi Index Types</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiMergeOnRead/" hidden>
+      <a href="/ApacheHudiMergeOnRead/">Hudi Merge-on-Read</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiCheatSheet/" hidden>
+      <a href="/ApacheHudiCheatSheet/">Apache Hudi Cheat Sheet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergArchitecture/" hidden>
+      <a href="/ApacheIcebergArchitecture/">Inside Apache Iceberg Architecture</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergCatalogs/" hidden>
+      <a href="/ApacheIcebergCatalogs/">Apache Iceberg Catalogs</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergWritePath/" hidden>
+      <a href="/ApacheIcebergWritePath/">Apache Iceberg Write Path</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergReadPath/" hidden>
+      <a href="/ApacheIcebergReadPath/">Apache Iceberg Read Path</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergFormatVersions/" hidden>
+      <a href="/ApacheIcebergFormatVersions/">Apache Iceberg Format Versions</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergSchemaEvolution/" hidden>
+      <a href="/ApacheIcebergSchemaEvolution/">Apache Iceberg Schema Evolution</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergPartitioning/" hidden>
+      <a href="/ApacheIcebergPartitioning/">Apache Iceberg Partitioning</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergIngestion/" hidden>
+      <a href="/ApacheIcebergIngestion/">Apache Iceberg Ingestion</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkShuffleInternals/" hidden>
+      <a href="/ApacheSparkShuffleInternals/">Spark Shuffle Internals: Writer Selection, Spill, and Fetch Recovery</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkDataSkew/" hidden>
+      <a href="/ApacheSparkDataSkew/">Spark Data Skew: Diagnose Hot Partitions and Choose the Right Fix</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkPerformanceOptimization/" hidden>
+      <a href="/ApacheSparkPerformanceOptimization/">Spark Performance Tuning</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkDataFusionComet/" hidden>
+      <a href="/ApacheSparkDataFusionComet/">Native Spark Execution: Gluten vs. DataFusion Comet</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkReleaseHistory/" hidden>
+      <a href="/ApacheSparkReleaseHistory/">Apache Spark Release History: Defaults, Removals, and Upgrade Risks</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkConnect/" hidden>
+      <a href="/ApacheSparkConnect/">Apache Spark Connect: How the Client-Server Protocol Works</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkStructuredStreamingInternals/" hidden>
+      <a href="/ApacheSparkStructuredStreamingInternals/">Spark Streaming Checkpoints</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergStreamingIngestion/" hidden>
+      <a href="/ApacheIcebergStreamingIngestion/">Streaming Into Apache Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergCopyOnWriteMergeOnRead/" hidden>
+      <a href="/ApacheIcebergCopyOnWriteMergeOnRead/">Apache Iceberg Copy-on-Write vs Merge-on-Read</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergCdcPipelines/" hidden>
+      <a href="/ApacheIcebergCdcPipelines/">CDC Into Apache Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergTimeTravel/" hidden>
+      <a href="/ApacheIcebergTimeTravel/">Apache Iceberg Time Travel</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkConnectIceberg/" hidden>
+      <a href="/ApacheSparkConnectIceberg/">Spark Connect with Apache Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkConnectHudi/" hidden>
+      <a href="/ApacheSparkConnectHudi/">Spark Connect with Apache Hudi</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkIcebergPolaris/" hidden>
+      <a href="/ApacheSparkIcebergPolaris/">Apache Iceberg on Polaris</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiKeyGenerators/" hidden>
+      <a href="/ApacheHudiKeyGenerators/">Hudi Key Generators</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkIcebergSubmitCommand/" hidden>
+      <a href="/ApacheSparkIcebergSubmitCommand/">Generate spark-submit Commands for Iceberg Catalogs</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergBranchingTagging/" hidden>
+      <a href="/ApacheIcebergBranchingTagging/">Apache Iceberg Branching and Tagging</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiTableMaintenance/" hidden>
+      <a href="/ApacheHudiTableMaintenance/">Apache Hudi Table Maintenance</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergTableMaintenance/" hidden>
+      <a href="/ApacheIcebergTableMaintenance/">Apache Iceberg Table Maintenance</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiConcurrencyControl/" hidden>
+      <a href="/ApacheHudiConcurrencyControl/">Hudi Concurrency Control</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergInteroperability/" hidden>
+      <a href="/ApacheIcebergInteroperability/">Apache Iceberg Interoperability</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergViews/" hidden>
+      <a href="/ApacheIcebergViews/">Apache Iceberg Views</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergHiveMigration/" hidden>
+      <a href="/ApacheIcebergHiveMigration/">Hive To Apache Iceberg</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergSortingClustering/" hidden>
+      <a href="/ApacheIcebergSortingClustering/">Apache Iceberg Sorting and Clustering</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheIcebergProductionGuide/" hidden>
+      <a href="/ApacheIcebergProductionGuide/">Apache Iceberg In Production</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheHudiIncrementalProcessing/" hidden>
+      <a href="/ApacheHudiIncrementalProcessing/">Hudi Incremental Processing</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkHudiCustomLogging/" hidden>
+      <a href="/ApacheSparkHudiCustomLogging/">Spark and Hudi Logging</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkTroubleshootingPlaybook/" hidden>
+      <a href="/ApacheSparkTroubleshootingPlaybook/">Spark JVM Troubleshooting: Logging, Class Loading, Stack Size, and Proxies</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkStreamingCustomLogging/" hidden>
+      <a href="/ApacheSparkStreamingCustomLogging/">Spark Streaming Logging</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/KerberoSetup/" hidden>
+      <a href="/KerberoSetup/">Kerberos Setup on Linux</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+    <li data-views-for="/ApacheSparkInterviewQuestions/" hidden>
+      <a href="/ApacheSparkInterviewQuestions/">Top Apache Spark Interview Questions</a>
+      <span class="rail-list__meta"><span class="views-n"></span> views</span>
+    </li>
+  </ol>
+</section>
+<section class="panel">
+  <h2 class="panel__title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg>Start here</h2>
+  <ol class="rail-list rail-list--numbered">
+    <li>
+      <a href="/ApacheXTableContributing/">
+        Contributing to Apache XTable: sources, targets and catalogs
+        <time datetime="2026-12-04T18:00:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableTroubleshootingGuide/">
+        Apache XTable troubleshooting: errors, causes and fixes
+        <time datetime="2026-12-04T17:50:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableProductionArchitecture/">
+        Apache XTable in production: failure signals, retention, security
+        <time datetime="2026-12-04T17:40:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableIcebergSecondaryIndex/">
+        Apache XTable secondary index: faster Iceberg point lookups
+        <time datetime="2026-12-04T17:30:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheHudiIcebergPluggableTableFormat/">
+        Apache Hudi writes Iceberg: one write, two table formats
+        <time datetime="2026-12-04T17:20:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableCatalogSync/">
+        Apache XTable CatalogSync: register tables in Hive and Glue
+        <time datetime="2026-12-04T17:10:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableSparkRuntime/">
+        Apache XTable on Spark: the CLI, the API and what they report
+        <time datetime="2026-12-04T17:00:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+    <li>
+      <a href="/ApacheXTableRunSyncGuide/">
+        Apache XTable RunSync: every option, and why failures exit 0
+        <time datetime="2026-12-04T16:50:00+05:30">Dec 2026</time>
+      </a>
+    </li>
+  </ol>
+</section>
+<section class="panel">
+  <h2 class="panel__title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg>Categories</h2>
+  <ul class="rail-list rail-list--rows">
+    <li>
+      <a href="/category/#career">
+        <span>Career</span>
+        <span class="badge">1</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#hudi">
+        <span>Hudi</span>
+        <span class="badge">12</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#iceberg">
+        <span>Iceberg</span>
+        <span class="badge">25</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#interview">
+        <span>Interview</span>
+        <span class="badge">5</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#lakehouse">
+        <span>Lakehouse</span>
+        <span class="badge">19</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#linux">
+        <span>Linux</span>
+        <span class="badge">1</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#spark">
+        <span>Spark</span>
+        <span class="badge">24</span>
+      </a>
+    </li>
+    <li>
+      <a href="/category/#tools">
+        <span>Tools</span>
+        <span class="badge">2</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+
+  </div>
+</aside>
+
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="shell site-footer__grid">
+    <div class="site-footer__about">
+      <a href="/" class="brand brand--footer">
+        <span class="brand__mark" aria-hidden="true">RR</span>
+        <span class="brand__name">Ranga Reddy</span>
+      </a>
+      <p>Deep-dives, troubleshooting playbooks and interactive tools for Apache Spark, Iceberg, Hudi, Delta Lake and Kafka — from an Apache Hudi contributor and Cloudera's former Spark–Iceberg backline engineer.</p>
+    </div>
+
+    <div class="site-footer__col">
+      <h2>Explore</h2>
+      <ul class="footer-links">
+        <li>
+          <a href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span>Home</span></a>
+        </li>
+        <li>
+          <a href="/guides/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9Z"/><path d="M18.5 3.5v3M17 5h3"/></svg><span>Guides</span>
+          </a>
+        </li>
+        <li>
+          <a href="/archive/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M9.5 12h5"/></svg><span>Archive</span>
+          </a>
+        </li>
+        <li>
+          <a href="/category/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg><span>Categories</span>
+          </a>
+        </li>
+        <li>
+          <a href="/links/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5L12 6.5"/><path d="M14 10.5a3.5 3.5 0 0 0-5 0L5.5 14a3.5 3.5 0 0 0 5 5L12 17.5"/></svg><span>Links</span>
+          </a>
+        </li>
+        <li>
+          <a href="/about/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7 3.1c0 5-7 9.4-7 9.4Z"/></svg><span>About Me</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2>You can contact me</h2>
+      <ul class="footer-links">
+        <li>
+          <a href="https://github.com/rangareddy">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-1.76c-2.92.64-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.95-.65.07-.64.07-.64 1.06.08 1.61 1.09 1.61 1.09.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.67-1.4-2.33-.27-4.79-1.17-4.79-5.2 0-1.15.42-2.09 1.1-2.83-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.9 1.08a10.1 10.1 0 0 1 5.28 0c2.01-1.36 2.9-1.08 2.9-1.08.57 1.45.21 2.52.1 2.79.68.74 1.1 1.68 1.1 2.83 0 4.04-2.47 4.93-4.81 5.19.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5Z"/></svg><span>GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/rangareddy1988/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.83v1.57h.05a4.2 4.2 0 0 1 3.78-2.07c4.04 0 4.79 2.66 4.79 6.11V21h-4v-5.06c0-1.5-.03-3.44-2.1-3.44-2.1 0-2.42 1.64-2.42 3.33V21h-3.93Z"/></svg><span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://twitter.com/avula_ranga">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M17.4 3h3.3l-7.2 8.2L22 21h-6.2l-4.4-5.8L6.3 21H3l7.5-8.6L2.7 3H9l4.1 5.4Zm-1.1 16h1.8L7.2 4.8H5.3Z"/></svg><span>X</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://stackoverflow.com/users/1918962/ranga-reddy">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M17.6 21v-5h2v7H4.4v-7h2v5Zm-9.2-2.4h9v-2h-9Zm.2-4.3 8.8 1.85.42-1.95-8.8-1.86Zm1.16-4.3 8.15 3.8.85-1.82-8.15-3.8ZM12 3l-1.6 1.2 5.4 7.25 1.6-1.2Z"/></svg><span>Stack Overflow</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:rangareddy.avula@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Email</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="shell site-footer__legal"><p>&copy; <span id="footerYear">2026</span> Ranga Reddy. All rights reserved.</p><p class="site-footer__stats" id="siteTotals" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></svg><span id="siteVisits"></span> visits
+      <span aria-hidden="true">&middot;</span>
+      <span id="siteRecent"></span> in the last 30 days
+      <a href="/stats/">See all stats</a>
+    </p>
+  </div>
+</footer>
+
+<a class="back-to-top" id="backToTop" href="#top" aria-label="Back to top" title="Back to top">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</a>
+
+  <script>window.GOATCOUNTER_CODE = "rangareddy";</script>
+  <script src="/js/site.js?v=1796455919"></script>
+  
+<script data-goatcounter="https://rangareddy.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+</body>
+
+</html>
