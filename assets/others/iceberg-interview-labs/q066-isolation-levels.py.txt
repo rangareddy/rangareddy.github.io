@@ -1,0 +1,33 @@
+# Question 66: What isolation levels do row-level operations offer?
+# Verified on Spark 3.5.9 with Iceberg 1.12.0. Save as a .py file and run with ./run-py.sh
+
+from pyspark.sql import SparkSession
+import threading, time
+spark = (SparkSession.builder.master("local[4]").config("spark.sql.catalogImplementation","in-memory").config("spark.ui.enabled","false")
+  .config("spark.hadoop.fs.defaultFS","file:///").config("spark.sql.warehouse.dir","file:///tmp/wh")
+  .config("spark.sql.extensions","org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+  .config("spark.sql.catalog.demo","org.apache.iceberg.spark.SparkCatalog")
+  .config("spark.sql.catalog.demo.type","hadoop").config("spark.sql.catalog.demo.warehouse","file:///tmp/iw").getOrCreate())
+spark.sparkContext.setLogLevel("ERROR")
+spark.sql("CREATE NAMESPACE IF NOT EXISTS demo.iso")
+def run(level):
+    name = "t_" + level
+    spark.sql(f"DROP TABLE IF EXISTS demo.iso.{name} PURGE")
+    spark.sql(f"CREATE TABLE demo.iso.{name} (id BIGINT, v STRING) USING iceberg TBLPROPERTIES ('write.update.mode'='copy-on-write','write.update.isolation-level'='{level}')")
+    for i in range(3): spark.sql(f"INSERT INTO demo.iso.{name} VALUES ({i}, 'x')")
+    s1, s2 = spark.newSession(), spark.newSession()
+    res = {}
+    def upd():
+        try:
+            s1.sql(f"UPDATE demo.iso.{name} SET v = IF(reflect('java.lang.Thread','sleep',cast(2500 as long)) IS NULL, 'u', 'u') WHERE id >= 0")
+            res["u"] = "committed"
+        except Exception as e:
+            import traceback
+            res["u"] = "FAILED: " + [l for l in traceback.format_exc().splitlines() if "Exception:" in l][-1][:140]
+    th = threading.Thread(target=upd); th.start(); time.sleep(1.0)
+    s2.sql(f"INSERT INTO demo.iso.{name} VALUES (100, 'new')")
+    th.join()
+    spark.sql(f"REFRESH TABLE demo.iso.{name}")
+    rows = spark.sql(f"SELECT count(*) FROM demo.iso.{name}").collect()[0][0]
+    print(level, "->", res["u"], "| rows in table:", rows, flush=True)
+run("serializable"); run("snapshot")

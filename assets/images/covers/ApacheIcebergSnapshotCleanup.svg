@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+<!-- hand-built Iceberg-series cover (hue 94); kept as is by make_covers.py -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FBFFF7"/><stop offset="55%" stop-color="#F0FBE6"/><stop offset="100%" stop-color="#E5F7D7"/></linearGradient>
+<filter id="shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#345719" flood-opacity="0.16"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<polygon points="0,630 300,430 520,630" fill="#FFFFFF" opacity="0.35"/>
+<polygon points="760,630 980,470 1200,600 1200,630" fill="#FFFFFF" opacity="0.30"/>
+
+<g transform="translate(600,315) scale(0.93) translate(-600,-309)">
+<rect x="48" y="58" width="112" height="38" rx="9" fill="#FFFFFF" stroke="#CEE6BC" stroke-width="1.5"/><image x="56" y="61" width="96" height="32" xlink:href="../logos/iceberg.png"/>
+<text x="172" y="90" font-family="Helvetica, Arial, sans-serif" font-size="44" font-weight="900" fill="#345719" letter-spacing="-1">APACHE <tspan fill="#0F766E">ICEBERG</tspan> TABLE MAINTENANCE</text>
+<rect x="174" y="99" width="200" height="4" rx="2" fill="#0F766E"/>
+<text x="48" y="140" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#435634">What compaction, manifest rewrites, expiry and orphan removal do to an Iceberg table</text>
+<rect x="48" y="168" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#CEE6BC" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="48" y="184" width="7" height="108" rx="3.5" fill="#0F766E"/>
+<text x="72" y="206" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#345719">Why it is needed</text>
+<text x="72" y="238" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">Every write leaves files</text>
+<text x="72" y="261" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">and history behind</text>
+<text x="72" y="292" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#0F766E">Tables only grow</text>
+<rect x="428" y="168" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#CEE6BC" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="428" y="184" width="7" height="108" rx="3.5" fill="#C2410C"/>
+<text x="452" y="206" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#345719">Compaction</text>
+<text x="452" y="238" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">Sixteen files become one but</text>
+<text x="452" y="261" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">seventeen stay on disk</text>
+<text x="452" y="292" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#C2410C">Frees no space</text>
+<rect x="808" y="168" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#CEE6BC" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="808" y="184" width="7" height="108" rx="3.5" fill="#1D4ED8"/>
+<text x="832" y="206" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#345719">Expiry</text>
+<text x="832" y="238" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">Removes snapshots and the</text>
+<text x="832" y="261" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">files only they used</text>
+<text x="832" y="292" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#1D4ED8">Space comes back</text>
+<rect x="48" y="324" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#CEE6BC" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="48" y="340" width="7" height="108" rx="3.5" fill="#92400E"/>
+<text x="72" y="362" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#345719">Manifests</text>
+<text x="72" y="394" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">Nine manifests rewritten</text>
+<text x="72" y="417" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">into one</text>
+<text x="72" y="448" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#92400E">Faster planning</text>
+<rect x="428" y="324" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#CEE6BC" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="428" y="340" width="7" height="108" rx="3.5" fill="#0369A1"/>
+<text x="452" y="362" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#345719">Orphan files</text>
+<text x="452" y="394" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">Residue of failed jobs,</text>
+<text x="452" y="417" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">removed with an age limit</text>
+<text x="452" y="448" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#0369A1">Never under 24 hours</text>
+<rect x="808" y="324" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#CEE6BC" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="808" y="340" width="7" height="108" rx="3.5" fill="#3F6212"/>
+<text x="832" y="362" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#345719">Schedule it</text>
+<text x="832" y="394" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">What to run and how often,</text>
+<text x="832" y="417" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#435634">in the right order</text>
+<text x="832" y="448" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#3F6212">Compact, then expire</text>
+<rect x="48" y="490" width="1104" height="72" rx="16" fill="#FFFFFF" stroke="#CEE6BC" stroke-width="1.5" filter="url(#shadow)"/>
+<clipPath id="av"><circle cx="92" cy="526" r="28"/></clipPath><image x="64" y="498" width="56" height="56" clip-path="url(#av)" xlink:href="../logos/ranga-avatar-clear.png"/><circle cx="92" cy="526" r="28" fill="none" stroke="#0F766E" stroke-width="2.5"/>
+<text x="138" y="534" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#345719">Ranga Reddy</text>
+<text x="480" y="532" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1D4ED8">linkedin.com/in/rangareddy1988</text>
+<text x="860" y="532" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#3F6212">rangareddy.github.io</text>
+</g></svg>
