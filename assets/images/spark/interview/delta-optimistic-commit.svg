@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Delta Lake optimistic concurrency commit flow</title>
+  <desc id="desc">Two writers read table version 41. Writer A stages files and commits version 42. Writer B validates against version 42, detects an overlapping conflict, and retries or fails without publishing partial files.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#46566b"/></marker>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; fill: #172033; }
+      .lane { fill: #f5f8fc; stroke: #d4deeb; stroke-width: 2; rx: 18; }
+      .box { fill: #fff; stroke: #57718f; stroke-width: 2; rx: 12; }
+      .commit { fill: #e9f7f0; stroke: #27845a; stroke-width: 2; rx: 12; }
+      .conflict { fill: #fff0ed; stroke: #c94d3d; stroke-width: 2; rx: 12; }
+      .line { fill: none; stroke: #46566b; stroke-width: 3; marker-end: url(#arrow); }
+      .small { font-size: 17px; fill: #46566b; }
+      .label { font-size: 20px; font-weight: 650; }
+    </style>
+  </defs>
+  <rect width="1200" height="430" fill="#fff"/>
+  <text x="52" y="48" font-size="27" font-weight="700">Optimistic commit: stage, validate, publish</text>
+  <rect class="lane" x="40" y="78" width="1120" height="145"/>
+  <rect class="lane" x="40" y="246" width="1120" height="145"/>
+  <text x="58" y="111" class="label">Writer A</text>
+  <text x="58" y="279" class="label">Writer B</text>
+  <rect class="box" x="175" y="118" width="165" height="66"/>
+  <text x="257" y="145" text-anchor="middle" class="label">Read v41</text>
+  <text x="257" y="168" text-anchor="middle" class="small">plan changes</text>
+  <path class="line" d="M340 151 H390"/>
+  <rect class="box" x="400" y="118" width="185" height="66"/>
+  <text x="492" y="145" text-anchor="middle" class="label">Stage files</text>
+  <text x="492" y="168" text-anchor="middle" class="small">outside snapshot</text>
+  <path class="line" d="M585 151 H635"/>
+  <rect class="commit" x="645" y="118" width="195" height="66"/>
+  <text x="742" y="145" text-anchor="middle" class="label">Validate + commit</text>
+  <text x="742" y="168" text-anchor="middle" class="small">publish log v42</text>
+  <path class="line" d="M840 151 H890"/>
+  <rect class="commit" x="900" y="118" width="205" height="66"/>
+  <text x="1002" y="145" text-anchor="middle" class="label">Readers see v42</text>
+  <text x="1002" y="168" text-anchor="middle" class="small">consistent snapshot</text>
+  <rect class="box" x="175" y="286" width="165" height="66"/>
+  <text x="257" y="313" text-anchor="middle" class="label">Read v41</text>
+  <text x="257" y="336" text-anchor="middle" class="small">overlapping plan</text>
+  <path class="line" d="M340 319 H390"/>
+  <rect class="box" x="400" y="286" width="185" height="66"/>
+  <text x="492" y="313" text-anchor="middle" class="label">Stage files</text>
+  <text x="492" y="336" text-anchor="middle" class="small">while A commits</text>
+  <path class="line" d="M585 319 H635"/>
+  <rect class="conflict" x="645" y="286" width="195" height="66"/>
+  <text x="742" y="313" text-anchor="middle" class="label">Validate vs v42</text>
+  <text x="742" y="336" text-anchor="middle" class="small">detect conflict</text>
+  <path class="line" d="M840 319 H890"/>
+  <rect class="conflict" x="900" y="286" width="205" height="66"/>
+  <text x="1002" y="313" text-anchor="middle" class="label">Fail or retry</text>
+  <text x="1002" y="336" text-anchor="middle" class="small">no partial commit</text>
+  <path d="M742 184 V276" fill="none" stroke="#27845a" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="762" y="236" class="small">new version</text>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+<!-- hand-built Iceberg-series cover (hue 198); kept as is by make_covers.py -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7FDFF"/><stop offset="55%" stop-color="#E6F5FB"/><stop offset="100%" stop-color="#D7EDF7"/></linearGradient>
+<filter id="shadow" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#194457" flood-opacity="0.16"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<polygon points="0,630 300,430 520,630" fill="#FFFFFF" opacity="0.35"/>
+<polygon points="760,630 980,470 1200,600 1200,630" fill="#FFFFFF" opacity="0.30"/>
+
+<g fill="none" stroke="#168AAD" stroke-width="2" opacity="0.13">
+<path d="M36 0V630"/>
+<path d="M84 0V630"/>
+<path d="M132 0V630"/>
+<path d="M180 0V630"/>
+<path d="M228 0V630"/>
+<path d="M276 0V630"/>
+<path d="M324 0V630"/>
+<path d="M372 0V630"/>
+<path d="M420 0V630"/>
+<path d="M468 0V630"/>
+<path d="M516 0V630"/>
+<path d="M564 0V630"/>
+<path d="M612 0V630"/>
+<path d="M660 0V630"/>
+<path d="M708 0V630"/>
+<path d="M756 0V630"/>
+<path d="M804 0V630"/>
+<path d="M852 0V630"/>
+<path d="M900 0V630"/>
+<path d="M948 0V630"/>
+<path d="M996 0V630"/>
+<path d="M1044 0V630"/>
+<path d="M1092 0V630"/>
+<path d="M1140 0V630"/>
+<path d="M1188 0V630"/>
+<path d="M0 24H1200"/>
+<path d="M0 72H1200"/>
+<path d="M0 120H1200"/>
+<path d="M0 168H1200"/>
+<path d="M0 216H1200"/>
+<path d="M0 264H1200"/>
+<path d="M0 312H1200"/>
+<path d="M0 360H1200"/>
+<path d="M0 408H1200"/>
+<path d="M0 456H1200"/>
+<path d="M0 504H1200"/>
+<path d="M0 552H1200"/>
+<path d="M0 600H1200"/>
+</g><g fill="#168AAD" opacity="0.14"><rect x="1010" y="38" width="20" height="86" rx="8"/><rect x="1042" y="20" width="20" height="104" rx="8"/><rect x="1074" y="55" width="20" height="69" rx="8"/><rect x="1106" y="8" width="20" height="116" rx="8"/></g>
+<g transform="translate(600,315) scale(0.93) translate(-600,-309)">
+<rect x="40" y="48" width="158" height="58" rx="12" fill="#FFFFFF" stroke="#BCD9E6" stroke-width="1.8"/><image x="48" y="53" width="142" height="48" preserveAspectRatio="xMidYMid meet" xlink:href="../../logos/iceberg.png"/>
+<text x="220" y="90" font-family="Helvetica, Arial, sans-serif" font-size="44" font-weight="900" fill="#194457" letter-spacing="-1">APACHE <tspan fill="#0F766E">ICEBERG</tspan> TABLE STATISTICS</text>
+<rect x="222" y="99" width="200" height="4" rx="2" fill="#0F766E"/>
+<text x="48" y="140" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#344C56">NDV sketches, Puffin files and partition summaries for query planning</text>
+<rect x="48" y="168" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#BCD9E6" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="48" y="184" width="7" height="108" rx="3.5" fill="#0F766E"/>
+<text x="72" y="206" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#194457">Three kinds of stats</text>
+<text x="72" y="238" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">File bounds, column NDV and</text>
+<text x="72" y="261" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">partition summaries differ</text>
+<text x="72" y="292" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#0F766E">Do not mix them up</text>
+<rect x="428" y="168" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#BCD9E6" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="428" y="184" width="7" height="108" rx="3.5" fill="#C2410C"/>
+<text x="452" y="206" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#194457">Where each lives</text>
+<text x="452" y="238" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">Manifest entries, Puffin and</text>
+<text x="452" y="261" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">partition stats files</text>
+<text x="452" y="292" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#C2410C">Three metadata paths</text>
+<rect x="808" y="168" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#BCD9E6" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="808" y="184" width="7" height="108" rx="3.5" fill="#1D4ED8"/>
+<text x="832" y="206" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#194457">Compute table stats</text>
+<text x="832" y="238" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">Spark writes a Theta sketch</text>
+<text x="832" y="261" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">and registers its location</text>
+<text x="832" y="292" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#1D4ED8">No data snapshot</text>
+<rect x="48" y="324" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#BCD9E6" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="48" y="340" width="7" height="108" rx="3.5" fill="#92400E"/>
+<text x="72" y="362" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#194457">Compute partition stats</text>
+<text x="72" y="394" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">Partition summaries are a</text>
+<text x="72" y="417" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">separate Parquet sidecar</text>
+<text x="72" y="448" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#92400E">Incremental maintenance</text>
+<rect x="428" y="324" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#BCD9E6" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="428" y="340" width="7" height="108" rx="3.5" fill="#0369A1"/>
+<text x="452" y="362" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#194457">What the planner sees</text>
+<text x="452" y="394" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">Statistics inform cost models;</text>
+<text x="452" y="417" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">they do not force a plan</text>
+<text x="452" y="448" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#0369A1">Engine behavior matters</text>
+<rect x="808" y="324" width="364" height="140" rx="14" fill="#FFFFFF" stroke="#BCD9E6" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="808" y="340" width="7" height="108" rx="3.5" fill="#3F6212"/>
+<text x="832" y="362" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="800" fill="#194457">When to recompute</text>
+<text x="832" y="394" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">Refresh after meaningful</text>
+<text x="832" y="417" font-family="Helvetica, Arial, sans-serif" font-size="16.5" font-weight="500" fill="#344C56">data and layout changes</text>
+<text x="832" y="448" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#3F6212">Control the cost</text>
+<rect x="48" y="490" width="1104" height="72" rx="16" fill="#FFFFFF" stroke="#BCD9E6" stroke-width="1.5" filter="url(#shadow)"/>
+<clipPath id="av"><circle cx="92.0" cy="526.0" r="32.0"/></clipPath><image x="60" y="494" width="64" height="64" clip-path="url(#av)" preserveAspectRatio="xMidYMid slice" xlink:href="../../logos/ranga-avatar-clear.png"/><circle cx="92.0" cy="526.0" r="32.0" fill="none" stroke="#0F766E" stroke-width="3"/>
+<text x="142" y="534" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#194457">Ranga Reddy</text>
+<text x="480" y="532" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1D4ED8">linkedin.com/in/rangareddy1988</text>
+<text x="860" y="532" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#3F6212">rangareddy.github.io</text>
+</g></svg>

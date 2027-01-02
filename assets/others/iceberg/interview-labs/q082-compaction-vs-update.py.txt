@@ -1,0 +1,34 @@
+# Question 82: How do you run compaction alongside active writers, such as continuous streaming upserts?
+# Verified on Spark 3.5.9 with Iceberg 1.12.0. Save as a .py file and run with ./run-py.sh
+
+from pyspark.sql import SparkSession
+import threading, time
+spark = (SparkSession.builder.master("local[4]").config("spark.sql.catalogImplementation","in-memory").config("spark.ui.enabled","false")
+  .config("spark.hadoop.fs.defaultFS","file:///").config("spark.sql.warehouse.dir","file:///tmp/wh")
+  .config("spark.sql.extensions","org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+  .config("spark.sql.catalog.demo","org.apache.iceberg.spark.SparkCatalog")
+  .config("spark.sql.catalog.demo.type","hadoop").config("spark.sql.catalog.demo.warehouse","file:///tmp/iw").getOrCreate())
+spark.sparkContext.setLogLevel("ERROR")
+spark.sql("CREATE NAMESPACE IF NOT EXISTS demo.cp")
+def fresh(name, mode="copy-on-write"):
+    spark.sql(f"DROP TABLE IF EXISTS demo.cp.{name} PURGE")
+    spark.sql(f"CREATE TABLE demo.cp.{name} (id BIGINT, v STRING) USING iceberg TBLPROPERTIES ('write.update.mode'='{mode}','write.delete.mode'='{mode}')")
+    for i in range(4): spark.sql(f"INSERT INTO demo.cp.{name} VALUES ({i}, 'x')")   # 4 small files
+def attempt(label, name, concurrent):
+    s1 = spark.newSession(); s2 = spark.newSession()
+    fresh(name)
+    res = {}
+    def slow_update():
+        try:
+            spark.sql(f"UPDATE demo.cp.{name} SET v = reflect('java.lang.Thread','sleep',cast(3000 as long)) || 'u' WHERE id >= 0") if False else \
+            s1.sql(f"UPDATE demo.cp.{name} SET v = IF(reflect('java.lang.Thread','sleep',cast(2500 as long)) IS NULL, 'u', 'u') WHERE id >= 0")
+            res["update"] = "committed"
+        except Exception as e:
+            import traceback; open("/tmp/t82.err","a").write(traceback.format_exc()+"\n====\n"); res["update"] = "FAILED: " + type(e).__name__
+    th = threading.Thread(target=slow_update); th.start()
+    time.sleep(1.0)
+    concurrent(s2)
+    th.join()
+    print(label, "->", res["update"], flush=True)
+attempt("compaction during a copy-on-write UPDATE", "a", lambda s: s.sql("CALL demo.system.rewrite_data_files(table => 'cp.a', options => map('min-input-files','2'))").collect())
+attempt("append during a copy-on-write UPDATE", "b", lambda s: s.sql("INSERT INTO demo.cp.b VALUES (100, 'new')"))
